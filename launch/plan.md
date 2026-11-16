@@ -4,42 +4,46 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 **Times.** The US is on standard time from 1 November, so: **ET = UTC−5, PT = UTC−8, IST = UTC+5:30**. IST is **10 h 30 min ahead of ET** and 13 h 30 min ahead of PT. Example: 08:30 ET = 05:30 PT = 19:00 IST.
 
-**Dates.** Day 1 is **Wednesday 11 November 2026** (moved from Tuesday 10 November). If you start later, shift everything, but keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays.
+**Dates.** Day 1 is **Tuesday 17 November 2026**. If you start later, shift everything, but keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays. **US Thanksgiving is Thursday 26 November**: US readers are away from Thursday to Sunday, so nothing big goes out then.
 
 ## Before Day 1 (checklist)
 
-- [ ] Phase 1 PR merged: README with the demo GIF, CHANGELOG, Code of Conduct, Windows workflow
-- [ ] Repo settings done: Discussions on, social preview uploaded, repo pinned, Dependabot on, `main` protected
-- [ ] Website PR merged and live: star button, blog and the four posts at pulse-bot.dev/blog/, OG image shows when you paste the link into a chat app
-- [ ] Cloudflare Web Analytics turned on
+- [x] Phase 1 PR merged: README with the demo GIF, CHANGELOG, Code of Conduct, Windows workflow
+- [x] Repo settings done: Discussions on, social preview uploaded, repo pinned, Dependabot on, `main` protected
+- [x] Website live: star button, blog with four posts, OG image, structured data
+- [x] Cloudflare Web Analytics turned on
+- [x] Starter issues have labels
+- [ ] **Google Search Console and Bing Webmaster Tools** set up, sitemap submitted (see STATUS → H). Do this before posting, so the launch traffic helps you get indexed.
+- [ ] **Your HN and Reddit accounts have a little history:** a few genuine comments in the last days. Brand-new accounts get filtered.
+- [ ] **Your own words:** the Show HN first comment and the Reddit posts rewritten in your voice, subreddit rules filled in ([posts.md](posts.md))
 - [ ] Download both builds from the website on a clean machine (or a fresh user account) and run through the install steps once
-- [ ] Starter issues have labels (`idea`, `mac`, `windows` created)
 - [ ] Note your baseline numbers (see [Measuring](#measuring)): stars, release downloads, site visits
 
 ## The two weeks
 
 | Day | Date | What | When (IST) | When (US) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Wed 11 Nov | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
-| 1 | Wed 11 Nov | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
-| 1 | Wed 11 Nov | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
-| 2 | Thu 12 Nov | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
-| 3 | Fri 13 Nov | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
-| 3 | Fri 13 Nov | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). |
-| 4 | Sat 14 Nov | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
-| 5 | Sun 15 Nov | Rest. Answer comments, triage new issues. | | | |
-| 6 | Mon 16 Nov | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. Moved to a weekday so it isn't lost over the weekend. |
-| 7 | Tue 17 Nov | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
-| 7 | Tue 17 Nov | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
-| 8 | Wed 18 Nov | **awesome-claude-code** submission | any time | | First eligible day (repo is 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
-| 8 | Wed 18 Nov | Short #2 | 21:30 | 11:00 ET | Hook #1. |
-| 9 | Thu 19 Nov | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
-| 9 | Thu 19 Nov | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
-| 10 | Fri 20 Nov | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
-| 11 | Sat 21 Nov | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
-| 12 | Sun 22 Nov | Rest. | | | |
-| 13 | Mon 23 Nov | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic ([on the blog](https://pulse-bot.dev/blog/claude-code-notifications/)). Ask Claude for its dev.to version. |
-| 14 | Tue 24 Nov | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
+| 1 | Tue 17 Nov | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
+| 1 | Tue 17 Nov | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
+| 1 | Tue 17 Nov | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
+| 2 | Wed 18 Nov | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
+| 2 | Wed 18 Nov | **awesome-claude-code** submission | any time | | First eligible day (repo is 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
+| 3 | Thu 19 Nov | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
+| 3 | Thu 19 Nov | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
+| 4 | Fri 20 Nov | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
+| 5 | Sat 21 Nov | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
+| 6 | Sun 22 Nov | Rest. Answer comments, triage new issues. | | | |
+| 7 | Mon 23 Nov | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
+| 7 | Mon 23 Nov | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
+| 8 | Tue 24 Nov | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
+| 8 | Tue 24 Nov | Short #2 | 21:30 | 11:00 ET | Hook #1. |
+| 9 | Wed 25 Nov | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. Last US-facing post before Thanksgiving. |
+| 9 | Wed 25 Nov | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
+| 10–11 | Thu 26 – Fri 27 Nov | Rest (US Thanksgiving). Answer comments, fix bugs people found. | | | |
+| 12 | Sat 28 Nov | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
+| 13 | Sun 29 Nov | Rest. | | | |
+| 14 | Mon 30 Nov | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
+| 14 | Mon 30 Nov | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
 
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.
@@ -75,7 +79,7 @@ Write replies in your own words. These are the facts to draw on.
 > No. There's no account, analytics or server. The only network calls are lyrics from lrclib.net (song title, artist and length; you can turn it off) and an update check against GitHub. Ask Pulse runs your own `claude -p`.
 
 **"Why not just use notifications?"**
-> Pulse does show a notification when it's not in focus, but a notification can't hold the request open and answer it. Pulse returns your Allow/Deny to Claude Code directly, and shows the diff or command so you can decide.
+> Pulse does show a notification when it's not in focus, but a notification can't hold the request open and answer it. Pulse returns your Allow/Deny to Claude Code directly, and shows the diff or command so you can decide. If a plain notification is all you want, here's how to set one up with hooks, no app needed: https://pulse-bot.dev/blog/claude-code-notifications/
 
 ## Measuring
 
@@ -128,7 +132,7 @@ These come after the launch. Costs are approximate; check current prices before 
 - First milestone: `npm start` usable on Ubuntu GNOME (X11), then MPRIS media, then an AppImage from electron-builder.
 
 ### 3. Sponsors tiers
-- Once GitHub Sponsors is approved and `.github/FUNDING.yml` is in. GitHub takes no fee on personal sponsorships.
+- Done: the Sponsors profile is live and `.github/FUNDING.yml` shows the Sponsor button. GitHub takes no fee on personal sponsorships.
 - Suggested tiers (keep the rewards light, so they don't become work):
   - **$3/month: Supporter.** Thanks in the README.
   - **$10/month: Backer.** Name or logo in the README and on the website's open-source section.

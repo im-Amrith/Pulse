@@ -8,7 +8,7 @@ Everything for launching Pulse, kept in the open. Nothing here is posted automat
 | [posts.md](posts.md) | Show HN, Reddit (r/ClaudeAI, r/ClaudeCode, r/SideProject, r/Windows11), X thread, Product Hunt, Claude Discord, awesome-claude-code |
 | [shorts.md](shorts.md) | 15 hooks with captions and hashtags for Reels/Shorts/TikTok, YouTube titles and descriptions, 5 follow-up short ideas |
 | [STATUS.md](STATUS.md) | What's done, what's waiting on Amrithesh, and what Claude does next |
-| [devto/](devto/) | The three blog posts for dev.to and Hashnode, with `canonical_url` pointing to pulse-bot.dev |
+| [devto/](devto/) | The four blog posts for dev.to and Hashnode, with `canonical_url` pointing to pulse-bot.dev |
 
 The originals of the blog posts live at https://pulse-bot.dev/blog/ (source in `website/blog/`).
 

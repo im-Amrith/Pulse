@@ -14,7 +14,8 @@ Ready-to-paste drafts. Edit them into your own voice before posting: every commu
 - Repo: https://github.com/im-Amrith/Pulse
 - Website: https://pulse-bot.dev
 - Downloads: https://github.com/im-Amrith/Pulse-releases/releases/latest
-- Blog posts: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/ · https://pulse-bot.dev/blog/electron-memory-530-to-315/ · https://pulse-bot.dev/blog/mac-99-percent-ram/
+- Blog posts: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/ · https://pulse-bot.dev/blog/electron-memory-530-to-315/ · https://pulse-bot.dev/blog/mac-99-percent-ram/ · https://pulse-bot.dev/blog/claude-code-notifications/
+- Sponsor: https://github.com/sponsors/im-Amrith (fine in the README or your profile; leave it out of HN and Reddit posts)
 
 ---
 
@@ -329,7 +330,7 @@ Feedback welcome, especially on the permission flow.
 
 **Rules found in its CONTRIBUTING.md and issue form** (read in this session; check again before submitting):
 - Submit **only through the web issue form**, not a PR, and not with `gh`: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=recommend-resource.yml . Their CONTRIBUTING warns that other routes can get you temporarily restricted.
-- **Eligibility:** the repo must be at least **14 days old** (since the first commit on the default branch) **and** show signs of active development, **or** have at least 100 stars. Pulse's first commit is 4 Nov 2026, so **submit on or after 18 Nov 2026**. Earlier submissions are closed automatically.
+- **Eligibility:** the repo must be at least **14 days old** (since the first commit on the default branch) **and** show signs of active development, **or** have at least 100 stars. Pulse's first commit is 4 Nov 2026, so **submit on or after 18 Nov 2026** (Day 2 of the plan). Earlier submissions are closed automatically.
 - One resource at a time.
 - "Resource recommendations must be created by human beings." So **fill the form yourself, in your own words**. The notes below are facts to draw from, not text to paste.
 - Descriptions: "Descriptive, not promotional. Don't address the reader", 1 to 3 sentences, 10 to 500 characters, one line, no emojis.
