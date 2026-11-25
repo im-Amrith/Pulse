@@ -4,7 +4,7 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 **Times.** The US is on standard time from 1 November, so: **ET = UTC−5, PT = UTC−8, IST = UTC+5:30**. IST is **10 h 30 min ahead of ET** and 13 h 30 min ahead of PT. Example: 08:30 ET = 05:30 PT = 19:00 IST.
 
-**Dates.** Day 1 is **Thursday 26 November 2026**. That is **US Thanksgiving**: many US readers are away from Thursday to Sunday, so there is less traffic but also less competition on Hacker News. Reddit posts and dev.to articles wait until the US is back (Monday 30 November). If you move the date again, keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays.
+**Dates.** Day 1 is **Tuesday 1 December 2026**, a normal working week in the US after Thanksgiving. If you move the date again, keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays.
 
 ## Before Day 1 (checklist)
 
@@ -23,26 +23,27 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 | Day | Date | What | When (IST) | When (US) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Thu 26 Nov | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
-| 1 | Thu 26 Nov | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
-| 1 | Thu 26 Nov | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. Discord is international, so the holiday matters less here. |
-| 2 | Fri 27 Nov | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
-| 3 | Sat 28 Nov | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). Short-video apps are busy at weekends. |
-| 4 | Sun 29 Nov | Rest. Answer comments, triage new issues. | | | |
-| 5 | Mon 30 Nov | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | First weekday after the holiday. Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
-| 6 | Tue 1 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
-| 6 | Tue 1 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
-| 7 | Wed 2 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
-| 8 | Thu 3 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
-| 8 | Thu 3 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
-| 9 | Fri 4 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
-| 10 | Sat 5 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
-| 11 | Sun 6 Dec | Rest. | | | |
-| 12 | Mon 7 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
-| 12 | Mon 7 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
-| 13 | Tue 8 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
-| 13 | Tue 8 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
-| 14 | Wed 9 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
+| 1 | Tue 1 Dec | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
+| 1 | Tue 1 Dec | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
+| 1 | Tue 1 Dec | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
+| 2 | Wed 2 Dec | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
+| 2 | Wed 2 Dec | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
+| 3 | Thu 3 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
+| 3 | Thu 3 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
+| 4 | Fri 4 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
+| 5 | Sat 5 Dec | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
+| 6 | Sun 6 Dec | Rest. Answer comments, triage new issues. | | | |
+| 7 | Mon 7 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
+| 7 | Mon 7 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
+| 8 | Tue 8 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
+| 8 | Tue 8 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
+| 9 | Wed 9 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
+| 9 | Wed 9 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
+| 10 | Thu 10 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
+| 11 | Fri 11 Dec | Rest. Answer comments, fix bugs people found. | | | |
+| 12 | Sat 12 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
+| 13 | Sun 13 Dec | Rest. | | | |
+| 14 | Mon 14 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
 
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.
