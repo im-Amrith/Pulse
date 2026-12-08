@@ -1,6 +1,6 @@
 # Launch posts
 
-Ready-to-paste drafts. Edit them into your own voice before posting: every community below prefers a real person's words.
+Ready-to-paste posts. The Show HN comment and the Reddit posts are rewritten in Amrith's voice (8 Dec 2026); still read each one out loud once and change anything you wouldn't say.
 
 **Ground rules for every post**
 - Pulse is independent: say "for Claude Code", never anything that sounds official. No Anthropic logo.
@@ -40,23 +40,23 @@ Alternatives:
 **First comment** (post it right after submitting):
 
 ```
-Hi HN, I'm Amrithesh. Pulse is a small desktop app for Windows and macOS that hangs from the top centre of the screen, a bit like a notch with two eyes. It shows what Claude Code is doing right now (reading a file, editing, running a command), and when Claude asks for permission, the request appears in the island with Allow and Deny, so I don't have to keep checking the terminal.
+Hey HN, I built Pulse because I kept doing the same dumb thing: start Claude Code on a task, switch to another window, and come back 10 minutes later to find it had been sitting on a "can I run this?" prompt the whole time.
 
-Why I built it: I'd start Claude Code on something, switch to another window, and come back ten minutes later to find it had been waiting for a "yes" the whole time. I wanted something I could see from the corner of my eye.
+So I made a small island that hangs from the top of the screen (Windows and Mac). It shows what Claude is doing right now: reading a file, editing, running a command. When it needs permission, the request pops up right there with Allow / Deny, so I can answer without going back to the terminal. When it's done, the eyes smile. Silly, but I like it.
 
-How it works: it uses Claude Code's own hooks. "Connect" adds HTTP hooks to ~/.claude/settings.json that POST each event to a server on 127.0.0.1:47900. For PermissionRequest, Pulse keeps the HTTP response open until you click Allow or Deny, then answers with the decision JSON. If you don't answer within 5 minutes it sends an empty response and Claude Code falls back to its normal prompt. Every request has to carry a random per-install token (compared with timingSafeEqual). There's also a background Stop hook (asyncRewake) so you can reply to Claude from the island after it finishes. Disconnect removes only Pulse's entries, and Connect backs up settings.json first. I wrote up the details here: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
+How it works: it only uses Claude Code's own hooks. "Connect" adds HTTP hooks to ~/.claude/settings.json pointing at 127.0.0.1. For permission requests, Pulse holds the HTTP response open until you click, then sends back the decision. If you don't answer in 5 minutes, Claude Code just falls back to its normal prompt. Every request needs a per-install token, and Disconnect removes only Pulse's entries. I wrote up the details here: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
 
-It also does a few non-Claude things because it was sitting there anyway: now playing with synced lyrics, timers, notes and reminders, a file shelf, clipboard history.
+Since it was sitting there anyway, it also does music with synced lyrics, timers, notes, reminders and clipboard history.
 
-What's rough, honestly:
-- It's Electron: about 315 MB right after launch on Windows. That's down from about 530 MB after I replaced a PowerShell media bridge with a 12 KB C# helper (https://pulse-bot.dev/blog/electron-memory-530-to-315/), but it's still a lot for what it is.
-- The builds aren't code-signed yet, so SmartScreen warns on Windows and macOS needs "Open Anyway". The release builds are made on GitHub Actions, and you can build it yourself in a few commands.
+Being upfront about the rough parts:
+- It's Electron, ~315 MB. It was ~530 MB until I swapped a PowerShell bridge for a tiny C# helper, but yeah, still heavy.
+- Builds aren't code-signed yet, so Windows and macOS will warn you. The release builds are made on GitHub Actions, or you can build it yourself.
+- I'm on Windows, so the Mac side gets less real-world testing (a friend's Mac and CI).
 - No Linux yet.
-- No account, no analytics, no server of its own. The only network calls are lyrics (lrclib.net, can be turned off) and an update check against GitHub.
 
-It's MIT licensed, plain CommonJS, no build step. It's an independent project, not affiliated with Anthropic.
+It's free, MIT licensed, no account, no analytics. It's not affiliated with Anthropic, just something I built for myself.
 
-I'd especially like feedback on: the security model of the local hook server (what would you change?), whether the permission flow feels safe to use, and ideas for making it lighter than Electron without losing the transparent always-on-top window on both OSes.
+I'd really like feedback on the security of the local hook server, and on whether approving things from a little floating window feels safe or sketchy to you.
 ```
 
 ---
@@ -80,28 +80,30 @@ Rules: https://www.reddit.com/r/ClaudeAI/about/rules · Flair: _(check: probably
 
 > Rules checked on: ____ · Self-promo allowed: ____ · Flair: ____ · Notes: ____
 
-**Title:** `I built a desktop island that shows what Claude Code is doing and lets me Allow/Deny without switching windows`
+**Title:** `I kept missing Claude Code's permission prompts, so I built a little island at the top of my screen that shows them`
 
 **Body** (text post; attach the vertical GIF or link the website):
 
 ```
-I made this, so take it with that in mind.
+Disclosure: I made this.
 
-I kept starting Claude Code on something, switching windows, and coming back to find it had been waiting on a permission prompt for ten minutes. So I built Pulse: a small capsule that hangs from the top of the screen (Windows and macOS).
+My problem was simple. I'd give Claude Code a task, switch to something else, and come back to find it had been waiting on a permission prompt for 10 minutes. It happened way too often.
 
-- The pill shows what Claude is doing right now: reading a file, editing, running a command.
-- Permission requests, AskUserQuestion choices and plans show up in the island with Allow / Deny.
-- The panel shows a diff of the current edit, command output, jobs done today, and the header shows your 5-hour usage with a countdown to the reset.
-- When Claude finishes with a question, you can reply from the island too.
+So I built Pulse, a small capsule that sits at the top of the screen (Windows and Mac):
 
-It works through Claude Code's own hooks: "Connect" adds HTTP hooks in ~/.claude/settings.json pointing at 127.0.0.1, protected by a per-install token. Disconnect removes only its own entries. There's a write-up of exactly how it works: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
+- it shows what Claude is doing right now (reading a file, editing, running a command)
+- permission requests, AskUserQuestion choices and plans pop up right there with Allow / Deny
+- open it and you get the diff of the current edit, the command output, and your 5-hour usage with a countdown to the reset
+- when Claude finishes, you can reply to it from the island too
 
-Honest caveats: it's Electron (~315 MB), the builds aren't code-signed yet (SmartScreen / "Open Anyway"), and there's no Linux build. Free, MIT, no account, no analytics. It's an independent project, not an Anthropic one.
+It works through Claude Code's own hooks. Connect adds HTTP hooks to ~/.claude/settings.json pointing at 127.0.0.1, with a per-install token, and Disconnect removes only what it added. If you're curious how it works under the hood: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
+
+Honest caveats: it's Electron (~315 MB), the builds aren't code-signed yet so you'll get a SmartScreen / "Open Anyway" warning, and there's no Linux build. It's free, MIT, no account, no analytics. Not an Anthropic thing, just something I built for myself.
 
 Code: https://github.com/im-Amrith/Pulse
 Site: https://pulse-bot.dev
 
-I'd love to hear what you'd want it to show that it doesn't.
+What would you want it to show that it doesn't?
 ```
 
 ### r/ClaudeCode
@@ -110,26 +112,28 @@ Rules: https://www.reddit.com/r/ClaudeCode/about/rules · Flair: _(check)_
 
 > Rules checked on: ____ · Self-promo allowed: ____ · Flair: ____ · Notes: ____
 
-**Title:** `Holding a PermissionRequest hook open until you click Allow: how my Claude Code desktop companion works`
+**Title:** `How I hold a PermissionRequest hook open until you click Allow (and the little desktop app I built around it)`
 
 **Body** (more technical; this sub uses hooks daily):
 
 ```
-I've been building Pulse (Windows + macOS, MIT), a small always-on-top island that shows Claude Code's current step and lets you answer permission prompts from it. Disclosure: I made it. I thought the hooks side might be interesting here, whether or not you use the app.
+I made a desktop app for Claude Code (Pulse, Windows + Mac, MIT) that shows the current step at the top of the screen and lets you answer permission prompts from there. Figured the hooks side might be interesting here even if you never use the app.
 
-- It uses HTTP hooks (type "http") for 10 events, all POSTing to 127.0.0.1:47900 with an X-Pulse-Token header. Most have a 3 s timeout, so if Pulse isn't running the call just fails and Claude Code carries on.
-- PermissionRequest: the server doesn't respond until you click. Allow returns {"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow","updatedInput":{...}}}}. The hook timeout is 310 s; Pulse gives up at 300 s with an empty 200, which means "no decision", so you get the normal terminal prompt.
-- If you answer in the terminal instead, the next event for that session releases the held request.
-- AskUserQuestion and ExitPlanMode come through the same door; answers go back in updatedInput.
-- Replying after Claude stops: a background Stop command hook with asyncRewake long-polls the app. If you type a reply in the island, the script writes it to stderr and exits 2, which wakes Claude with it.
-- Connect backs up settings.json and never replaces a status line you already have; Disconnect removes only entries whose URL/command is Pulse's.
+How it's wired:
+
+- 10 events use HTTP hooks (type "http"), all POSTing to 127.0.0.1:47900 with an X-Pulse-Token header. Most have a 3 s timeout, so if Pulse isn't running the call just fails and Claude Code carries on.
+- For PermissionRequest, the server simply doesn't respond until you click. Allow sends back {"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow","updatedInput":{...}}}}. The hook timeout is 310 s and Pulse gives up at 300 s with an empty 200, which means "no decision", so you get the normal terminal prompt.
+- If you answer in the terminal instead, the next event from that session releases the held request.
+- AskUserQuestion and ExitPlanMode come through the same path, and the answers go back in updatedInput.
+- For replying after Claude stops, there's a background Stop command hook with asyncRewake that long-polls the app. If you type a reply in the island, the script writes it to stderr and exits 2, and that wakes Claude up with your message.
+- Connect backs up settings.json first and never touches a status line you already have. Disconnect removes only entries whose URL or command is Pulse's.
 
 Full write-up with code: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
 Repo: https://github.com/im-Amrith/Pulse
 
 Caveats: Electron (~315 MB), unsigned builds, no Linux yet. Not affiliated with Anthropic.
 
-If you've built something on PermissionRequest hooks, I'm curious how you handle timeouts and answers given in the terminal.
+If you've built anything on PermissionRequest hooks, how do you deal with timeouts and with people answering in the terminal instead?
 ```
 
 ### r/SideProject
@@ -138,27 +142,29 @@ Rules: https://www.reddit.com/r/SideProject/about/rules · Flair: _(check)_
 
 > Rules checked on: ____ · Self-promo allowed: ____ · Flair: ____ · Notes: ____
 
-**Title:** `Pulse: a little "living island" for the top of my screen, with eyes that react to what my AI coding assistant is doing`
+**Title:** `I built a little "living island" for the top of my screen. Its eyes react to what my AI coding assistant is doing`
 
 **Body** (story and product; attach the 16:9 promo or the README GIF):
 
 ```
-This started as a weekend fix for one annoyance and turned into a small app I use all day.
+This started as a quick fix for one annoyance and turned into an app I now use all day.
 
-The annoyance: I use Claude Code, and it often stops to ask permission while I'm in another window. So I made a capsule that hangs from the top of my screen. It has two eyes: they blink, glance at the cursor, scan while Claude works, hop when it needs me, smile when the job is done and droop when it fails. Hover over it (or Ctrl+Alt+P) and it unfolds into a panel where I can Allow or Deny.
+The annoyance: I use Claude Code, and it keeps stopping to ask permission while I'm off in another window. So I made a small capsule that hangs from the top of the screen. It has two eyes: they blink, follow the cursor, scan while Claude works, hop when it needs me, smile when the job's done and droop when something fails. Hover over it (or press Ctrl+Alt+P) and it opens into a panel where I can Allow or Deny.
 
-Once it was there, it collected other things: now playing with synced lyrics, focus timers, notes and reminders in plain words ("in 20 min"), a launcher, a file shelf with phone transfer by QR code, clipboard history, and custom colours.
+Once it was there, I kept adding things: music with synced lyrics, focus timers, notes and reminders in plain words ("in 20 min"), a launcher, a file shelf that can send files to my phone with a QR code, clipboard history, and custom colours.
 
-Some numbers and lessons:
-- Windows + macOS from one plain-JavaScript Electron codebase, no build step
+A few things I learned:
+
+- One plain-JavaScript Electron codebase runs on both Windows and Mac, no build step
 - Memory at launch went from ~530 MB to ~315 MB when I replaced a PowerShell bridge with a 12 KB C# helper (write-up: https://pulse-bot.dev/blog/electron-memory-530-to-315/)
-- The Mac RAM readout said 99% until I learned how macOS counts memory (https://pulse-bot.dev/blog/mac-99-percent-ram/)
+- The RAM number on Macs said 99% until I figured out how macOS actually counts memory (https://pulse-bot.dev/blog/mac-99-percent-ram/)
 
-It's free and MIT licensed, no account and no analytics. Rough edges: unsigned builds (Windows SmartScreen / macOS "Open Anyway") and Electron's memory use.
+It's free and MIT licensed, no account, no analytics. Rough edges: the builds aren't signed yet (Windows SmartScreen / macOS "Open Anyway"), and Electron is heavy.
 
-Site: https://pulse-bot.dev · Code: https://github.com/im-Amrith/Pulse
+Site: https://pulse-bot.dev
+Code: https://github.com/im-Amrith/Pulse
 
-Feedback on the idea, the design or the landing page is very welcome.
+Any feedback on the idea, the design or the landing page is really welcome.
 ```
 
 ### r/Windows11
@@ -167,29 +173,32 @@ Rules: https://www.reddit.com/r/Windows11/about/rules · Flair: _(check: there's
 
 > Rules checked on: ____ · Self-promo allowed: ____ · Flair: ____ · Notes: ____
 
-**Title:** `I made a free, open-source "island" for the top of the Windows 11 screen: now playing with lyrics, timers, clipboard, and a coding assistant monitor`
+**Title:** `I made a free, open-source "island" for the top of the Windows 11 screen: music with lyrics, timers, clipboard history and more`
 
 **Body** (lead with what any Windows user gets; Claude Code second):
 
 ```
 Disclosure: I'm the developer. It's free and open source (MIT), no account, no ads.
 
-Pulse is a small black capsule that hangs from the top centre of the screen. Hover over it (or press Ctrl+Alt+P) and it unfolds into a panel:
+Pulse is a small black capsule that hangs from the top centre of the screen. Hover over it (or press Ctrl+Alt+P) and it opens into a panel:
 
-- Music: whatever's playing in Spotify, a browser or most players (it reads the same media controls as the Windows volume flyout), with synced lyrics in the pill (lyrics come from lrclib.net and can be turned off)
-- Time: focus sessions, named timers, a stopwatch
-- Plan: notes and reminders in plain words ("tomorrow 9am")
-- Tray: drop files on it, drag them out later, or send files to and from your phone with a QR code (local network only)
-- Clipboard history, an app launcher, custom colours
-- If you use Claude Code, it shows what it's doing and lets you allow or deny its requests
+- Music: whatever's playing in Spotify, your browser or most players (it uses the same media controls as the Windows volume flyout), with synced lyrics in the pill. Lyrics come from lrclib.net and you can turn them off.
+- Time: focus sessions, named timers and a stopwatch
+- Plan: notes, and reminders in plain words ("tomorrow 9am")
+- Tray: drop files on it and drag them out later, or send files to and from your phone with a QR code (local network only)
+- Clipboard history, an app launcher and custom colours
+- And if you use Claude Code, it shows what Claude is doing and lets you allow or deny its requests
 
-Windows details people usually ask about:
-- It's Electron, about 315 MB at launch. Music and volume go through a 12 KB native helper using the WinRT media session API and Core Audio, which cut ~70 MB compared with my earlier PowerShell version.
-- It isn't code-signed yet, so SmartScreen will say "Windows protected your PC" → More info → Run anyway. The release zip is built on GitHub Actions, and the source is there if you'd rather build it.
-- Portable zip, no installer. It adds a Start menu shortcut so you can search for it.
+Windows stuff people usually ask about:
+
+- It's Electron, about 315 MB at launch. Music and volume go through a 12 KB native helper (WinRT media sessions and Core Audio), which saved ~70 MB compared with my earlier PowerShell version.
+- It isn't code-signed yet, so SmartScreen will say "Windows protected your PC". Click More info, then Run anyway. The zip is built on GitHub Actions, and the source is there if you'd rather build it yourself.
+- It's a portable zip, no installer. It adds a Start menu shortcut so you can search for it.
 
 Download and screenshots: https://pulse-bot.dev
 Source: https://github.com/im-Amrith/Pulse
+
+I'd love to know what you'd add to it.
 ```
 
 ### r/macapps (later)
