@@ -4,7 +4,7 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 **Times.** The US is on standard time from 1 November, so: **ET = UTC−5, PT = UTC−8, IST = UTC+5:30**. IST is **10 h 30 min ahead of ET** and 13 h 30 min ahead of PT. Example: 08:30 ET = 05:30 PT = 19:00 IST.
 
-**Dates.** Day 1 is **Tuesday 8 December 2026**, a normal working week in the US, ending before the Christmas holidays. If you move the date again, keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays.
+**Dates.** Day 1 is **Thursday 10 December 2026**. The two weeks end on Wednesday 23 December, before the Christmas break, when traffic drops. If you move the date again, keep Show HN on a Tuesday, Wednesday or Thursday, and keep Reddit posts on weekdays.
 
 ## Before Day 1 (checklist)
 
@@ -23,27 +23,26 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 | Day | Date | What | When (IST) | When (US) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Tue 8 Dec | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
-| 1 | Tue 8 Dec | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
-| 1 | Tue 8 Dec | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
-| 2 | Wed 9 Dec | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
-| 2 | Wed 9 Dec | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
-| 3 | Thu 10 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
-| 3 | Thu 10 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
-| 4 | Fri 11 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
-| 5 | Sat 12 Dec | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
-| 6 | Sun 13 Dec | Rest. Answer comments, triage new issues. | | | |
-| 7 | Mon 14 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
-| 7 | Mon 14 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
-| 8 | Tue 15 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
-| 8 | Tue 15 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
-| 9 | Wed 16 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
-| 9 | Wed 16 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
-| 10 | Thu 17 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
-| 11 | Fri 18 Dec | Rest. Answer comments, fix bugs people found. | | | |
-| 12 | Sat 19 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
-| 13 | Sun 20 Dec | Rest. | | | |
-| 14 | Mon 21 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
+| 1 | Thu 10 Dec | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
+| 1 | Thu 10 Dec | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
+| 1 | Thu 10 Dec | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
+| 2 | Fri 11 Dec | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
+| 2 | Fri 11 Dec | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
+| 3 | Sat 12 Dec | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
+| 4 | Sun 13 Dec | Rest. Answer comments, triage new issues. | | | |
+| 5 | Mon 14 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
+| 5 | Mon 14 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
+| 6 | Tue 15 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
+| 7 | Wed 16 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
+| 7 | Wed 16 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
+| 8 | Thu 17 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
+| 8 | Thu 17 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
+| 9 | Fri 18 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
+| 10 | Sat 19 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
+| 11 | Sun 20 Dec | Rest. | | | |
+| 12 | Mon 21 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
+| 13 | Tue 22 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
+| 14 | Wed 23 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
 
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.

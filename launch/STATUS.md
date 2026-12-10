@@ -1,7 +1,7 @@
 # Launch status
 
 Where the Pulse launch stands: what's been done, what's waiting on you (Amrithesh), and what Claude does next.
-Last updated: 8 December 2026. **Launch: today, Tuesday 8 December 2026, Show HN at 19:00 IST.**
+Last updated: 10 December 2026. **Launch: today, Thursday 10 December 2026, Show HN at 19:00 IST.**
 
 **Nothing has been posted yet.** pulse-bot.dev is live with the 60 fps promo; the website PR (#11, star button and blog) and this launch kit (#12) are still open.
 
@@ -39,7 +39,7 @@ Last updated: 8 December 2026. **Launch: today, Tuesday 8 December 2026, Show HN
 | [#19](https://github.com/im-Amrith/Pulse/pull/19) by @laozhej: keyboard-accessible Plan checkboxes (closes #5) | open, reviewed: real buttons, focus kept after toggling. Needs CI |
 | [#18](https://github.com/im-Amrith/Pulse/pull/18) by @laozhej: Settings toggle to hide CPU/RAM (closes #2) | open, reviewed. Needs CI |
 | Blog post 3 (Mac RAM) | now uses a real reading: a friend's Mac showed **99% on 0.2.1 and 51% on 0.2.2**. The 99% → 46% table is labelled as the test's sample. |
-| Blog post dates | all **8 December 2026**, launch day |
+| Blog post dates | all **10 December 2026**, launch day |
 | Notifications guide | live at https://pulse-bot.dev/blog/claude-code-notifications/ (targets "Claude Code notifications" searches); dev.to copy in `devto/` |
 | SEO | structured data, keyword title, pages.dev copy set to noindex. Search Console and Bing are yours to set up (H below). |
 | `loadToken()` keeps old file permissions when it replaces a bad `hook-token` | found while reviewing #15; offered to @laozhej in the #15 reply (see section 3) |
@@ -146,23 +146,23 @@ Tell Claude to add `.github/FUNDING.yml` (`github: im-Amrith`), so the **Sponsor
 3. **Rewrite the posts in your own words.** Communities notice copy-paste, and awesome-claude-code requires recommendations to be written by a person.
 4. **Post 3 credit:** it says "a friend's Mac". Add their name or handle if they'd like the credit.
 5. **Check the claim in post 1** that you measured before/after totals rather than each change separately. Change it if you measured more.
-6. **Start date:** Day 1 is Tuesday 8 December 2026. If it moves again, tell Claude: the calendar and the blog dates move together.
+6. **Start date:** Day 1 is Thursday 10 December 2026. If it moves again, tell Claude: the calendar and the blog dates move together.
 
 ### F. Posting (Phase 4, with Claude)
 Post each piece yourself, from your own accounts, in the order in [plan.md](plan.md). Paste each link back to Claude.
 
 | Day | Date | Channel | Account |
 | --- | --- | --- | --- |
-| 1 | Tue 8 Dec | Show HN (19:00 IST), then the X thread, then Discord | Hacker News, X, Discord |
-| 2 | Wed 9 Dec | r/ClaudeAI; awesome-claude-code issue form | Reddit, GitHub |
-| 3 | Thu 10 Dec | dev.to / Hashnode (hooks post); YouTube 16:9 promo | dev.to / Hashnode, YouTube |
-| 4 | Fri 11 Dec | r/ClaudeCode | Reddit |
-| 5, 8, 9, 12 | Sat 12, Tue 15, Wed 16, Sat 19 Dec | Shorts / Reels / TikTok | YouTube, Instagram, TikTok |
-| 7 | Mon 14 Dec | dev.to / Hashnode (memory post); r/SideProject | dev.to / Hashnode, Reddit |
-| 8 | Tue 15 Dec | dev.to / Hashnode (Mac RAM post) | dev.to / Hashnode |
-| 9 | Wed 16 Dec | r/Windows11 | Reddit |
-| 10 | Thu 17 Dec | dev.to / Hashnode (notifications guide) | dev.to / Hashnode |
-| 14 | Mon 21 Dec | Recap post and a "Two weeks of Pulse" Discussion | X, GitHub |
+| 1 | Thu 10 Dec | Show HN (19:00 IST), then the X thread, then Discord | Hacker News, X, Discord |
+| 2 | Fri 11 Dec | r/ClaudeAI; awesome-claude-code issue form | Reddit, GitHub |
+| 3, 8, 10, 13 | Sat 12, Thu 17, Sat 19, Tue 22 Dec | Shorts / Reels / TikTok | YouTube, Instagram, TikTok |
+| 5 | Mon 14 Dec | dev.to / Hashnode (hooks post); r/ClaudeCode | dev.to / Hashnode, Reddit |
+| 6 | Tue 15 Dec | YouTube 16:9 promo | YouTube |
+| 7 | Wed 16 Dec | dev.to / Hashnode (memory post); r/SideProject | dev.to / Hashnode, Reddit |
+| 8 | Thu 17 Dec | r/Windows11 | Reddit |
+| 9 | Fri 18 Dec | dev.to / Hashnode (Mac RAM post) | dev.to / Hashnode |
+| 12 | Mon 21 Dec | dev.to / Hashnode (notifications guide) | dev.to / Hashnode |
+| 14 | Wed 23 Dec | Recap post and a "Two weeks of Pulse" Discussion | X, GitHub |
 
 Never ask for upvotes or stars, and space the subreddits at least a day apart.
 
@@ -201,7 +201,7 @@ Claude won't post, merge to `main`, deploy, create releases or change settings w
 - **CDN check.** Claude's session couldn't reach jsDelivr or Google Fonts. The local test used the same pinned versions of three, GSAP and Lenis from npm, and local fonts. After deploying, open the live site once on desktop and phone.
 - **Release builds wording.** The README says release zips are built on GitHub Actions, and that the 0.2.2 Windows zip was built on your PC. From the next release on, publish the zip from the workflow artifact, so that statement stays true.
 - **awesome-claude-code eligibility:** the repo must be 14 days old (it has been since 18 November 2026) or have 100+ stars. Pulse is eligible now.
-- **Blog post dates** are all 8 December 2026, launch day. To change them, edit `pulse:date` and the visible date in each post, then run `npm run blog`.
+- **Blog post dates** are all 10 December 2026, launch day. To change them, edit `pulse:date` and the visible date in each post, then run `npm run blog`.
 - **Changing site media:** assets are cached for 30 days as immutable. A replaced video or image needs a new file name, or visitors keep the old one.
 
 ---
