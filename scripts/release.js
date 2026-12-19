@@ -1,6 +1,7 @@
 'use strict';
 // Builds the Windows release of Pulse. The version comes from package.json and goes everywhere:
 // Pulse.exe's file details, the app, the zip, and website/version.json.
+// Needs Rust (rustup.rs) and `npm ci` for the Tauri command line.
 //
 //   npm run release
 //
@@ -14,13 +15,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync, execSync } = require('node:child_process');
-const rcedit = require('rcedit');
-const { makeIco } = require('./make-icon');
 
 const ROOT = path.join(__dirname, '..');
 const pkg = require('../package.json');
 const VERSION = pkg.version;
-const PUBLISHER = 'Amrithesh S Menon';
 const RELEASES_REPO = 'im-Amrith/Pulse-releases';
 const DIST = path.join(ROOT, 'dist', 'Pulse');
 const OUT = path.join(ROOT, 'release');
@@ -28,46 +26,20 @@ const ZIP = path.join(OUT, 'Pulse-win-x64.zip');
 const step = msg => console.log(`\n> ${msg}`);
 
 async function main() {
+  if (process.platform !== 'win32') throw new Error('The Windows release is built on Windows (the Mac one by .github/workflows/mac.yml).');
   step(`Building Pulse ${VERSION}`);
   fs.rmSync(path.join(ROOT, 'dist'), { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(DIST, { recursive: true });
 
-  step('Copying the Electron runtime');
-  // Since Electron 42, `npm install` no longer downloads Electron itself; install-electron fetches it
-  // (checksum-verified) into node_modules/electron/dist, or does nothing if it's already there.
-  execFileSync(process.execPath, [path.join(ROOT, 'node_modules', 'electron', 'install.js')], { cwd: ROOT, stdio: 'inherit' });
-  const electronVersion = fs.readFileSync(path.join(ROOT, 'node_modules', 'electron', 'dist', 'version'), 'utf8').trim();
-  if (electronVersion !== require('electron/package.json').version) throw new Error(`node_modules/electron/dist is ${electronVersion}, expected ${require('electron/package.json').version}`);
-  fs.cpSync(path.join(ROOT, 'node_modules', 'electron', 'dist'), DIST, { recursive: true });
-  fs.renameSync(path.join(DIST, 'electron.exe'), path.join(DIST, 'Pulse.exe'));
-  fs.rmSync(path.join(DIST, 'resources', 'default_app.asar'), { force: true });
-  for (const f of fs.readdirSync(path.join(DIST, 'locales'))) if (!/^en-(US|GB)\.pak$/.test(f)) fs.rmSync(path.join(DIST, 'locales', f));
-
-  step('Adding the app and its production dependencies');
-  const app = path.join(DIST, 'resources', 'app');
-  fs.mkdirSync(app, { recursive: true });
-  for (const f of ['package.json', 'package-lock.json', 'LICENSE.txt', 'TERMS.txt']) fs.copyFileSync(path.join(ROOT, f), path.join(app, f));
-  execFileSync(process.execPath, [path.join(__dirname, 'build-helper.js')], { stdio: 'inherit' });
-  fs.cpSync(path.join(ROOT, 'src'), path.join(app, 'src'), { recursive: true, filter: f => !f.includes(path.join('src', 'native')) && !f.endsWith(path.join('main', 'film.js')) });
-  execSync('npm install --omit=dev --no-audit --no-fund --loglevel=error', { cwd: app, stdio: 'inherit' });
+  // One executable: the Rust app with the island page built in. Its icon, version and file details come from
+  // src-tauri/tauri.conf.json (the version from package.json). WebView2 ships with Windows 10 and 11.
+  step('Compiling (cargo, release profile)');
+  execSync('npx tauri build --no-bundle', { cwd: ROOT, stdio: 'inherit' });
+  fs.copyFileSync(path.join(ROOT, 'src-tauri', 'target', 'release', 'pulse.exe'), path.join(DIST, 'Pulse.exe'));
   for (const f of ['LICENSE.txt', 'TERMS.txt']) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 
-  step('Setting Pulse.exe details and icon');
-  const ico = path.join(ROOT, 'build', 'pulse.ico');
-  fs.mkdirSync(path.dirname(ico), { recursive: true });
-  fs.writeFileSync(ico, makeIco());
-  await rcedit(path.join(DIST, 'Pulse.exe'), {
-    icon: ico,
-    'file-version': VERSION,
-    'product-version': VERSION,
-    'version-string': {
-      ProductName: 'Pulse', FileDescription: 'Pulse', InternalName: 'Pulse', OriginalFilename: 'Pulse.exe',
-      CompanyName: PUBLISHER, LegalCopyright: `Copyright © ${new Date().getFullYear()} ${PUBLISHER}. All rights reserved.`,
-    },
-  });
-
   sign(path.join(DIST, 'Pulse.exe'));
-  sign(path.join(app, 'src', 'main', 'bin', 'pulse-media.exe'));
 
   step('Zipping');
   fs.rmSync(ZIP, { force: true });
@@ -80,7 +52,7 @@ async function main() {
   const info = {
     version: VERSION,
     released: new Date().toISOString().slice(0, 10),
-    sizeMB: Math.round(bytes / 1048576),
+    sizeMB: Math.max(1, Math.round(bytes / 1048576)),
     sha256,
     signed: Boolean(signingMode()),
     download: `https://github.com/${RELEASES_REPO}/releases/latest/download/Pulse-win-x64.zip`,
@@ -91,7 +63,7 @@ async function main() {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(vfile, 'utf8')); } catch {}
   const mac = prev.version === VERSION && prev.mac ? { mac: prev.mac } : {};
   fs.writeFileSync(vfile, JSON.stringify({ ...info, ...mac }, null, 2) + '\n');
-  console.log(`\nDone: ${ZIP} (${info.sizeMB} MB, ${info.signed ? 'signed' : 'unsigned'})`);
+  console.log(`\nDone: ${ZIP} (${(bytes / 1048576).toFixed(1)} MB, ${info.signed ? 'signed' : 'unsigned'})`);
 }
 
 function signingMode() {

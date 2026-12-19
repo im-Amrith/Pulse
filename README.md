@@ -80,7 +80,7 @@ Prefer not to run an unsigned binary? [Build it yourself](#build-it-yourself); i
 
 Pulse has no account, no analytics and no server of its own.
 
-- Claude Code reports to Pulse through [hooks](https://docs.anthropic.com/en/docs/claude-code/hooks) sent to `127.0.0.1:47900`, a local-only address. Every request must carry a random per-install token (`src/main/hub.js`).
+- Claude Code reports to Pulse through [hooks](https://docs.anthropic.com/en/docs/claude-code/hooks) sent to `127.0.0.1:47900`, a local-only address. Every request must carry a random per-install token (`src-tauri/src/hub.rs`).
 - **Ask Pulse** runs your own `claude -p`, using the Claude Code login you already have. Pulse never sees a password or an API key.
 - **Lyrics** look up the song title, artist and length on [lrclib.net](https://lrclib.net). You can turn this off in Settings.
 - **Update checks** ask GitHub for the latest version number.
@@ -90,7 +90,7 @@ That's the full list, and the code is here to check.
 
 ## Build it yourself
 
-You need [Node.js](https://nodejs.org) 22 or newer. Electron itself downloads the first time you run `npm start`.
+You need [Rust](https://rustup.rs) (stable) and [Node.js](https://nodejs.org) 22 or newer. Node is only used for the Tauri command line, the website scripts and the page tests; Pulse itself doesn't need Node. On Windows, Rust also needs the Visual Studio C++ build tools (rustup offers to install them). On macOS, it needs the Xcode command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/im-Amrith/Pulse.git
@@ -99,43 +99,41 @@ npm install
 npm start
 ```
 
-`npm test` runs the tests (Node's built-in test runner, no extra setup).
+`npm test` runs the page tests in Node and the app tests in Rust (`cargo test`).
 
-**Optional on Windows:** `npm run helper` compiles the native media helper (`src/native/PulseMedia.cs`) with the C# compiler that ships with Windows; it needs the Windows 10/11 SDK. The helper uses about 20 MB of memory. Without it, Pulse falls back to a PowerShell bridge that uses about 90 MB.
-
-**Release builds:** `npm run release` builds the Windows zip on a Windows PC.
+**Release builds:** `npm run release` builds the Windows zip on a Windows PC. The Mac `.dmg` is built by [`mac.yml`](.github/workflows/mac.yml).
 
 Release zips are built on GitHub's machines, not on my computer. Pushing a `v*` tag runs [`windows.yml`](.github/workflows/windows.yml) (Windows zip) and [`mac.yml`](.github/workflows/mac.yml) (Mac `.dmg`) on GitHub Actions. Each run runs the tests, starts the built app once as a smoke test, and uploads the file with its `.sha256`. I check the build, then publish it to [Pulse-releases](https://github.com/im-Amrith/Pulse-releases/releases) by hand. You can compare a release's SHA-256 with the one in the workflow run that built it. (Up to 0.2.2 the Windows zip was built on my PC; the Windows workflow is used from the next release on.)
 
 ## How it works
 
 ```
-Claude Code ──hooks (HTTP + token)──▶ hub.js ──IPC──▶ renderer (the island)
+Claude Code ──hooks (HTTP + token)──▶ hub.rs ──events──▶ the island page (system web view)
      ▲                                   │
-     └──── pulse-reply.js (Stop hook) ◀──┘   your Allow / Deny / reply
+     └── pulse --pulse-reply (Stop hook) ◀┘   your Allow / Deny / reply
 ```
+
+Pulse is a [Tauri](https://tauri.app) app: the logic is Rust, and the island is a web page shown in the web view your system already has (WebView2 on Windows, WebKit on macOS), so it doesn't ship its own browser.
 
 | Path | What |
 | --- | --- |
-| `src/main/main.js` | App start, the transparent island window, tray, shortcuts |
-| `src/main/hub.js` | Local hook server and session model; holds a `PermissionRequest` until you answer |
-| `src/main/claude-config.js` | Connect and Disconnect in `~/.claude/settings.json` |
-| `src/bin/pulse-status.js` | Status line: prints usage in the terminal and forwards it to the island |
-| `src/bin/pulse-reply.js` | Background `Stop` hook that wakes Claude with a reply typed in the island |
-| `src/main/media.js`, `media-mac.js` | Now playing and volume (native helper or PowerShell on Windows, AppleScript on macOS) |
-| `src/native/PulseMedia.cs` | The small native Windows media helper |
-| `src/main/lyrics.js` | Synced lyrics from LRCLIB |
-| `src/main/ask.js` | Ask Pulse, through your own `claude -p` |
-| `src/main/phone.js` | QR-code file transfer on the local network |
-| `src/main/clipboard.js`, `downloads.js`, `system.js`, `store.js` | Clipboard history, Downloads watcher, Wi-Fi/CPU/RAM, JSON storage |
-| `src/renderer/` | The island UI: `app.js` (pages), `eyes.js` (the eyes), `style.css` |
+| `src-tauri/src/app.rs` | App start, the transparent island window, tray, shortcut, and every call the page makes |
+| `src-tauri/src/hub.rs` | Local hook server and session model; holds a `PermissionRequest` until you answer |
+| `src-tauri/src/claude_config.rs` | Connect and Disconnect in `~/.claude/settings.json` |
+| `src-tauri/src/hook_cli.rs` | `pulse --pulse-status` (status line) and `pulse --pulse-reply` (background `Stop` hook that wakes Claude with a reply typed in the island) |
+| `src-tauri/src/media.rs` | Now playing and volume (Windows media controls and Core Audio, in-process; Spotify and Music through AppleScript on macOS) |
+| `src-tauri/src/net.rs` | Synced lyrics from LRCLIB, and the update check |
+| `src-tauri/src/watchers.rs` | Downloads watcher, clipboard history, and Ask Pulse through your own `claude -p` |
+| `src-tauri/src/phone.rs` | QR-code file transfer on the local network |
+| `src-tauri/src/system.rs`, `store.rs`, `platform.rs` | Wi-Fi/CPU/RAM, JSON storage, and the bits that need each system's own API |
+| `src/renderer/` | The island UI: `app.js` (pages), `eyes.js` (the eyes), `style.css`, and `bridge.js` (talks to the Rust side) |
 | `website/` | [pulse-bot.dev](https://pulse-bot.dev); `npm run deploy` publishes it to Cloudflare Pages |
-| `promo/` | The promo video, made with [HyperFrames](https://github.com/heygen-com/hyperframes) from real footage (`npm run film -- --promo`) |
+| `promo/` | The promo video, made with [HyperFrames](https://github.com/heygen-com/hyperframes) from real footage of Pulse 0.2 |
 
 ## FAQ
 
 **Is it safe?**
-Pulse only listens on `127.0.0.1` (your own computer), and every request must carry a random token made when Pulse is installed, so other programs and websites can't answer a permission request for you. It never runs a tool by itself: it passes your Allow or Deny back to Claude Code, and if you don't answer within 5 minutes the request goes back to the terminal. It has no account, no analytics and no server of its own (see [Privacy](#privacy)). It's a small codebase, so you can read it: start with `src/main/hub.js` and `src/main/claude-config.js`. Found a problem? See [SECURITY.md](SECURITY.md).
+Pulse only listens on `127.0.0.1` (your own computer), and every request must carry a random token made when Pulse is installed, so other programs and websites can't answer a permission request for you. It never runs a tool by itself: it passes your Allow or Deny back to Claude Code, and if you don't answer within 5 minutes the request goes back to the terminal. It has no account, no analytics and no server of its own (see [Privacy](#privacy)). It's a small codebase, so you can read it: start with `src-tauri/src/hub.rs` and `src-tauri/src/claude_config.rs`. Found a problem? See [SECURITY.md](SECURITY.md).
 
 **What does Connect change?**
 Only `~/.claude/settings.json`, and a backup goes next to it as `settings.json.pulse-backup` first. Connect adds:
@@ -145,14 +143,14 @@ Only `~/.claude/settings.json`, and a backup goes next to it as `settings.json.p
 
 Disconnect removes exactly those entries and leaves your own hooks and status line alone. The model picker in the island writes the `model` setting in the same file.
 
-**Why Electron?**
-The island is a transparent, always-on-top window with animation, blur and a lot of small UI, and Electron let one person ship it on Windows and macOS from one plain-JavaScript codebase with no build step. The cost is memory: about 315 MB right after launch on Windows. 0.2.1 cut that from about 530 MB, mostly by replacing a PowerShell media bridge with a 12 KB native helper. If you can make it lighter, a PR is very welcome.
+**What is it built with?**
+Rust and [Tauri](https://tauri.app), from 0.3 on. Up to 0.2.2 Pulse was an Electron app, which ships a whole copy of Chromium and used about 315 MB right after launch on Windows. Tauri uses the web view that's already part of Windows and macOS instead, so the island page stays the same while the app around it is much smaller. Measured memory for 0.3 will be listed here once it's released.
 
 **Why aren't the builds signed?**
 Code signing costs money every year (a Windows signing service and the Apple Developer Program), and Pulse is free. So Windows SmartScreen warns the first time, and macOS needs **Open Anyway**. Signing is planned. Until then, the builds are made on GitHub's machines (see [Build it yourself](#build-it-yourself)), each release lists its SHA-256, and you can always build Pulse from source yourself.
 
 **Does it run on Linux?**
-Not yet, and nobody has tried it on a Linux desktop. Most of Pulse is plain Node and Electron, but the media bridge, Wi-Fi status, a transparent always-on-top window that behaves across desktop environments, and packaging all need work. If you'd like to help, see [Investigate Linux support](https://github.com/im-Amrith/Pulse/issues/9).
+Not yet. Pulse builds and starts on Linux, and its tests run there, but nobody has tried it on a real Linux desktop: media, Wi-Fi status, a click-through always-on-top window that behaves across desktop environments, and packaging all need work. If you'd like to help, see [Investigate Linux support](https://github.com/im-Amrith/Pulse/issues/9).
 
 **Is this an official Anthropic app?**
 No. Pulse is an independent project for Claude Code. It isn't affiliated with or endorsed by Anthropic.

@@ -1,4 +1,6 @@
-# Runs the tests on every push and pull request, on Windows, macOS and Linux.
+# Runs the tests on every push to main and every pull request, on Windows, macOS and Linux.
+# On Windows and macOS it also builds the optimized app, starts it (smoke test) and prints how much
+# memory Pulse and its web view use.
 name: CI
 
 on:
@@ -16,24 +18,29 @@ jobs:
       matrix:
         os: [windows-latest, macos-15, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Linux libraries for the web view
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
       - run: npm ci
-      - run: npm test
-      - name: Native media helper compiles
-        if: runner.os == 'Windows'
-        run: npm run helper
-      - name: The app starts (window and hook server)
+      - name: Tests (page in Node, app in Rust)
+        run: npm test
+      - name: Build (release)
         if: runner.os != 'Linux'
-        shell: bash
-        env:
-          PULSE_SMOKE_TEST: '1'
-        run: |
-          npx install-electron
-          npx electron . | tee smoke.log
-          grep -q PULSE_SMOKE smoke.log
+        run: npx tauri build --no-bundle
+      - name: Start Pulse and measure memory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/ci/memory-windows.ps1 -Exe src-tauri/target/release/pulse.exe
+      - name: Start Pulse and measure memory
+        if: runner.os == 'macOS'
+        run: ./scripts/ci/memory-mac.sh src-tauri/target/release/pulse

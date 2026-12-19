@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into Pulse.app's Info.plist by the Tauri bundler. -->
+<plist version="1.0">
+<dict>
+  <key>LSUIElement</key><true/>
+  <key>NSAppleEventsUsageDescription</key><string>Pulse controls Spotify and Music so you can play, pause and skip from the island.</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Pulse uses your local network to send files to and from your phone.</string>
+</dict>
+</plist>
