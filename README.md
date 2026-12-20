@@ -144,7 +144,7 @@ Only `~/.claude/settings.json`, and a backup goes next to it as `settings.json.p
 Disconnect removes exactly those entries and leaves your own hooks and status line alone. The model picker in the island writes the `model` setting in the same file.
 
 **What is it built with?**
-Rust and [Tauri](https://tauri.app), from 0.3 on. Up to 0.2.2 Pulse was an Electron app, which ships a whole copy of Chromium and used about 315 MB right after launch on Windows. Tauri uses the web view that's already part of Windows and macOS instead, so the island page stays the same while the app around it is much smaller. Measured memory for 0.3 will be listed here once it's released.
+Rust and [Tauri](https://tauri.app), from 0.3 on. Up to 0.2.2 Pulse was an Electron app, which ships a whole copy of Chromium and used about 315 MB right after launch on Windows. Tauri uses the web view that's already part of Windows and macOS instead, so the island page stays the same while the app around it is much smaller. In Windows Task Manager, 0.3 uses about 74 MB with the island folded, down from about 280–315 MB. On a macOS CI machine it measured 47 MB. The old Electron version stays on the [`electron`](https://github.com/im-Amrith/Pulse/tree/electron) branch.
 
 **Why aren't the builds signed?**
 Code signing costs money every year (a Windows signing service and the Apple Developer Program), and Pulse is free. So Windows SmartScreen warns the first time, and macOS needs **Open Anyway**. Signing is planned. Until then, the builds are made on GitHub's machines (see [Build it yourself](#build-it-yourself)), each release lists its SHA-256, and you can always build Pulse from source yourself.
