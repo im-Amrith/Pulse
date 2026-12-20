@@ -280,6 +280,9 @@ impl Hub {
     async fn on_request(self: Arc<Self>, req: Request<Incoming>) -> Response<Full<Bytes>> {
         let route = req.uri().path().to_string();
         if req.method() != Method::POST || ![ROUTE_HOOK, ROUTE_STATUS, ROUTE_WAIT].contains(&route.as_str()) || !self.authorized(&req) {
+            // Read the (capped) body first: closing with unread data makes some systems (macOS) reset the
+            // connection, and the caller would see a reset instead of the 403.
+            let _ = Limited::new(req.into_body(), MAX_BODY).collect().await;
             return respond(StatusCode::FORBIDDEN, None);
         }
         let body = match Limited::new(req.into_body(), MAX_BODY).collect().await {
