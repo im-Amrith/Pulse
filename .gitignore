@@ -5,4 +5,4 @@ build/
 *.log
 release-mac/
 .wrangler/
-src/main/bin/
+src-tauri/target/

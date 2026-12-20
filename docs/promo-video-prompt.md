@@ -1,3 +1,5 @@
+> Note: this brief was written for Pulse 0.2 (Electron). The film mode and `src/main/` files it mentions are not in the Rust version (0.3); the finished promo in `promo/` was made with them.
+
 Using /hyperframes (with /hyperframes-registry for ready-made blocks and /media-use for music and sound), and the web-animation-skills plugin (60fps-animation, micro-interaction, gsap-web, accessible-animation) for the motion, create a 30-second promo video for my app **Pulse**.
 
 ## What Pulse is

@@ -238,13 +238,11 @@ document.addEventListener('mouseleave', () => { if (hovering) { hovering = false
 // Dropping files anywhere on the island parks them in the tray.
 let dragDepth = 0;
 // On the Launcher page, dropped files become pins; anywhere else they go to the Tray.
-document.addEventListener('dragenter', e => { if (!e.dataTransfer?.types.includes('Files')) return; e.preventDefault(); dragDepth++; island.classList.add('dropping'); if (!open) setOpen(true, { to: 'tray' }); else if (current !== 'tray' && current !== 'launcher') go('tray'); });
-document.addEventListener('dragover', e => e.preventDefault());
-document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; island.classList.remove('dropping'); } });
-document.addEventListener('drop', e => {
-  e.preventDefault(); dragDepth = 0; island.classList.remove('dropping');
-  const paths = Array.from(e.dataTransfer.files, f => pulse.pathFor(f)).filter(Boolean);
-  if (paths.length) act(() => (current === 'launcher' ? pulse.pinAddPaths(paths) : pulse.shelfAdd(paths)));
+// The app reports files dragged in from other apps (with their paths) as 'enter', 'leave' and 'drop'.
+pulse.onFileDrag(({ type, paths } = {}) => {
+  if (type === 'enter') { dragDepth = 1; island.classList.add('dropping'); if (!open) setOpen(true, { to: 'tray' }); else if (current !== 'tray' && current !== 'launcher') go('tray'); return; }
+  dragDepth = 0; island.classList.remove('dropping');
+  if (type === 'drop' && paths?.length) act(() => (current === 'launcher' ? pulse.pinAddPaths(paths) : pulse.shelfAdd(paths)));
 });
 
 // ---------- sound ----------

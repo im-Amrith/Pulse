@@ -17,23 +17,21 @@ Please remove anything personal from screenshots (file paths, song titles, promp
 
 ## Running from source
 
-You need [Node.js](https://nodejs.org) **22** or newer. Electron itself downloads the first time you run `npm start` (or run `npx install-electron`).
+You need [Rust](https://rustup.rs) (stable) and [Node.js](https://nodejs.org) **22** or newer (see [Build it yourself](README.md#build-it-yourself) for the platform tools).
 
 ```bash
 npm ci
-npm start      # runs Pulse from the source folder
-npm test       # hub, settings and feature tests
+npm start      # builds and runs Pulse from the source folder
+npm test       # page tests (Node) and app tests (cargo test)
 ```
-
-On Windows, `npm run helper` builds the optional native media helper. Without it, Pulse uses the PowerShell fallback, so you don't need it to work on most things.
 
 ## Pull requests
 
 The [pull request template](.github/pull_request_template.md) has a short checklist. In short:
 
 - Keep each PR to one change, and say what it does and how you tested it (Windows, macOS or both).
-- Run `npm test` before you push. Add a test in `test/` when you change `hub.js`, `claude-config.js` or other main-process logic.
-- Match the surrounding style: plain CommonJS, no build step, no new framework. New npm dependencies need a good reason, since every one ships to every user.
+- Run `npm test` before you push. Add a Rust test next to the code when you change `hub.rs`, `claude_config.rs` or other app logic, and a test in `test/` for page logic.
+- Match the surrounding style: plain JavaScript in the page with no build step and no framework; small, readable Rust in `src-tauri/`. New crates need a good reason, since every one ships to every user. Run `cargo fmt` if you like, but keep diffs focused.
 - UI changes: include a before/after screenshot, and check both the folded pill and the unfolded panel.
 - Anything that touches `~/.claude/settings.json` must keep Disconnect removing only Pulse's own entries.
 - Privacy: Pulse must not send data anywhere new without the user turning it on. If your change adds a network call, call it out in the PR.

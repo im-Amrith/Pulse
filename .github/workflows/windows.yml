@@ -18,7 +18,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
 
       - name: Install
         run: npm ci
@@ -43,15 +47,9 @@ jobs:
       - name: Build (npm run release)
         run: npm run release
 
-      - name: Smoke test (start Pulse, check it comes up)
+      - name: Smoke test and memory (start Pulse, check it comes up)
         shell: pwsh
-        run: |
-          $env:PULSE_SMOKE_TEST = '1'
-          # In smoke-test mode Pulse starts everything, then exits 0 only if the hook server and the window came up.
-          $p = Start-Process -FilePath 'dist\Pulse\Pulse.exe' -PassThru -RedirectStandardOutput smoke.log -RedirectStandardError smoke-err.log
-          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'Pulse did not exit within 60 s' }
-          Get-Content smoke.log -ErrorAction SilentlyContinue | Select-Object -Last 20
-          if ($p.ExitCode -ne 0) { Get-Content smoke-err.log -ErrorAction SilentlyContinue | Select-Object -Last 20; throw "Smoke test failed (exit code $($p.ExitCode))" }
+        run: ./scripts/ci/memory-windows.ps1 -Exe dist\Pulse\Pulse.exe
 
       - name: Checksum
         shell: pwsh

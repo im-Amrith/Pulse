@@ -1,17 +1,15 @@
 {
   "name": "pulse",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Pulse: a living island at the top of your screen that follows Claude Code live, for Windows and macOS.",
-  "main": "src/main/main.js",
   "private": true,
   "productName": "Pulse",
   "scripts": {
-    "start": "electron .",
-    "test": "node --test \"test/*.test.js\"",
+    "start": "tauri dev",
+    "build": "tauri build",
+    "test": "node --test \"test/*.test.js\" && cargo test --manifest-path src-tauri/Cargo.toml",
     "release": "node scripts/release.js",
     "deploy": "node scripts/deploy.js",
-    "helper": "node scripts/build-helper.js",
-    "film": "node scripts/film.js",
     "blog": "node scripts/blog.js"
   },
   "author": "Amrithesh S Menon",
@@ -25,11 +23,7 @@
     "url": "https://github.com/im-Amrith/Pulse/issues"
   },
   "devDependencies": {
-    "electron": "^42.11.16",
-    "rcedit": "^4.0.1"
-  },
-  "dependencies": {
-    "qrcode": "^1.5.4"
+    "@tauri-apps/cli": "2.13.1"
   },
   "engines": {
     "node": ">=22"

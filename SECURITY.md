@@ -11,9 +11,9 @@ Include what an attacker could do, the steps to reproduce it, and the Pulse vers
 
 ## What's in scope
 
-- The local hook server (`src/main/hub.js`): anything that lets another program or website answer a permission request, read session data, or skip the per-install token
-- Changes to `~/.claude/settings.json` (`src/main/claude-config.js`)
-- Phone transfer (`src/main/phone.js`) and anything reachable from the local network
+- The local hook server (`src-tauri/src/hub.rs`): anything that lets another program or website answer a permission request, read session data, or skip the per-install token
+- Changes to `~/.claude/settings.json` (`src-tauri/src/claude_config.rs`)
+- Phone transfer (`src-tauri/src/phone.rs`) and anything reachable from the local network
 - The renderer: script injection through file names, song titles, lyrics, clipboard contents or Claude output
 
 ## Out of scope
