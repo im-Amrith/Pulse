@@ -30,7 +30,7 @@ Hooks, captions and hashtags for vertical video, plus the YouTube uploads.
 
 **Hashtag sets** (mix 5 to 8; don't paste the same set every time)
 - Core: `#ClaudeCode #AI #coding #developer #opensource`
-- Dev: `#programming #devtools #webdev #javascript #electron`
+- Dev: `#programming #devtools #webdev #rust #tauri`
 - Desk: `#desksetup #productivity #windows11 #macos #setup`
 
 Every caption ends with: **"Free and open source. Not affiliated with Anthropic. Link in bio."** (On YouTube Shorts, put pulse-bot.dev in the description instead of "link in bio".)
@@ -93,6 +93,11 @@ Every caption ends with: **"Free and open source. Not affiliated with Anthropic.
 - **Pair with:** 0:00–0:02, 0:08–0:12, 0:19–0:25 as quick cuts with labels
 - **Caption:** 1) a capsule that shows what Claude Code is doing 2) synced lyrics so I don't open Spotify 3) a focus timer I can see 4) clipboard history. All the same small app, Pulse. Free and open source. Not affiliated with Anthropic. Link in bio.
 - **Hashtags:** #desksetup #productivity #coding #developer #ClaudeCode #setup
+
+### 12. "Same app, 315 MB → 74 MB" (post only after 0.3.0 is released)
+- **Pair with:** text-on-screen over `pill-working.png`: "Electron: ~315 MB" then "Tauri: ~74 MB"; end on 0:27–0:30
+- **Caption:** My desktop app used ~315 MB because Electron ships a whole browser. I moved it to Tauri: same HTML, CSS and JS for the UI, Rust around it, and the web view Windows already has. Now it's about 74 MB. Write-up on the blog. Link in bio.
+- **Hashtags:** #programming #rust #tauri #electron #performance #devtools
 
 ### 12. "Lyrics… in a notch?"
 - **Pair with:** `pill-lyrics.png` on black (made-up song only), then 0:19–0:21
@@ -174,7 +179,7 @@ Not affiliated with Anthropic.
 
 ## 5 follow-up shorts (one feature, 10–15 s each)
 
-Record them from the real app with made-up content only. Two ways: add a scene to the film script (`src/main/film.js`, run with `npm run film -- --promo`; it plays scripted, made-up sessions in an empty profile and already has the gold theme), or screen-record a fresh demo profile you've filled with fictional data. Never record your real desktop.
+Record them from the real app with made-up content only. Two ways: add a scene to the film script on the `electron` branch (`src/main/film.js`, run with `npm run film -- --promo` after `git checkout electron` and `npm ci`; it plays scripted, made-up sessions in an empty profile and already has the gold theme). The island page is the same in 0.3, so footage from it still matches, though 0.3 itself has no film mode. Or screen-record a fresh demo profile you've filled with fictional data. Never record your real desktop.
 
 1. **"Reply to Claude without the terminal" (12 s).** Claude finishes with a question ("Want me to add tests too?"). The pill shows "Asked you something". Hover, type "yes, for the navbar", Enter. The eyes switch to scanning. End card.
 2. **"The moods" (10 s).** Four quick cuts of the pill: working (scanning eyes), asking (hop), done (smile), failed (droop), each labelled. Good loop for TikTok.

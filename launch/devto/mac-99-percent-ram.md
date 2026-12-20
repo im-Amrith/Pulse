@@ -9,6 +9,8 @@ cover_image: https://pulse-bot.dev/assets/og.jpg
 
 Pulse 0.2.2 fixed a RAM readout that showed about 99% on every Mac. The Mac was fine; the maths was wrong. Here’s how Activity Monitor really counts memory, and how to read the same number from vm_stat.
 
+> **Update:** since Pulse 0.3 the app is written in Rust ([why](https://pulse-bot.dev/blog/electron-to-tauri/)). It still counts Mac memory the way this post describes, from `vm_stat`, in [`src-tauri/src/system.rs`](https://github.com/im-Amrith/Pulse/blob/main/src-tauri/src/system.rs). Code links below go to the Electron version, on the `electron` branch.
+
 Pulse’s panel has a small `CPU 11% RAM 41%` readout in its header. Soon after the Mac version came out, the RAM figure on Macs showed about **99%**, all the time, on machines with plenty of memory to spare. The Mac was fine. My maths was wrong. Version 0.2.2 fixed it, and the fix is a nice small lesson in how macOS uses memory.
 
 ![The open Pulse panel; the header at the top right shows CPU and RAM percentages next to the clock](https://pulse-bot.dev/assets/shots/claude-working.png)
@@ -135,7 +137,7 @@ The full path, `/usr/bin/vm_stat`, means nothing on your `PATH` can stand in for
 
 “Free memory” means different things on different systems. On a Mac, low free memory is normal and healthy. If you want a number that matches what people see in Activity Monitor, count what’s actually in use, App + Wired + Compressed, and leave the cache out. And if what you really want to know is “is this Mac short of memory?”, the better signal is Activity Monitor’s **Memory Pressure** graph, not any percentage.
 
-The fix shipped in [Pulse 0.2.2](https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.2). The code is in [`src/main/system.js`](https://github.com/im-Amrith/Pulse/blob/main/src/main/system.js).
+The fix shipped in [Pulse 0.2.2](https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.2). The code is in [`src/main/system.js`](https://github.com/im-Amrith/Pulse/blob/electron/src/main/system.js).
 
 ---
 

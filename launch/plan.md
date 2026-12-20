@@ -44,6 +44,18 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 | 13 | Tue 22 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
 | 14 | Wed 23 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
 
+### After 0.3.0 (Tauri) is released
+
+Do these only once 0.3.0 is published on Pulse-releases, so the download matches what the posts say. Keep the same spacing rules.
+
+| Order | What | Notes |
+| --- | --- | --- |
+| 1 | Merge the website changes | Pushing `website/**` to `main` deploys the site, including the new post [electron-to-tauri](../website/blog/electron-to-tauri/index.html). |
+| 2 | X post | One tweet, not a new thread: "Pulse 0.3 is out. Same island, rebuilt on Tauri + Rust: ~315 MB → ~74 MB on Windows, 2 MB download." Link the blog post. |
+| 3 | dev.to / Hashnode: **Electron → Tauri post** | [devto/electron-to-tauri.md](devto/electron-to-tauri.md), a day after the site post. |
+| 4 | Short #12 ("315 MB → 74 MB") | Two days later. |
+| 5 | Maybe: a second Show HN | Only if the first one got little attention. HN allows a repost when something meaningful changed. Lead with the rewrite and the measured numbers, and say what you lost (see the "What it cost" part of the post). |
+
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.
 - **Don't post to a subreddit twice** in this window. If a post is removed, read the removal reason and message the mods; don't repost.
@@ -56,14 +68,14 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 Write replies in your own words. These are the facts to draw on.
 
-**"Why Electron? 315 MB for this?"**
-> Fair. It's Electron because I wanted one plain-JavaScript codebase, with no build step, for a transparent always-on-top window on both Windows and macOS, built by one person. It was ~530 MB; replacing a PowerShell media bridge with a 12 KB C# helper and drawing less glow got it to ~315 MB ([write-up](https://pulse-bot.dev/blog/electron-memory-530-to-315/)). I'd love a lighter version. If you know how to keep the transparent window and the hooks on both systems with something smaller, I'm open to it.
+**"How much memory does it use? / Is it Electron?"**
+> Not any more. Up to 0.2.2 it was Electron, at about 315 MB on Windows. 0.3 is Tauri: the same HTML/CSS/JS island, with Rust around it, in the web view Windows and macOS already have. It's about 74 MB on Windows (Pulse plus its WebView2 processes, private memory) and 47 MB on a CI Mac. The measurements and their caveats are in the [write-up](https://pulse-bot.dev/blog/electron-to-tauri/). If someone quotes a much bigger number: counting memory shared with the system, Windows reports about 330 MB for the same processes, much of it the WebView2 runtime that Edge and other apps also use. (Before 0.3.0 is released, say it's Electron, ~315 MB, and that the Tauri version is coming.)
 
 **"Why isn't it signed? Is the unsigned binary safe?"**
 > Signing costs money every year (a Windows signing service, and $99/year for Apple's developer program), and Pulse is free, so it's not signed yet; it's planned. Meanwhile: the release builds are made on GitHub Actions from the public source, each release lists its SHA-256, and you can build it yourself in four commands (README → Build it yourself).
 
 **"Linux?"**
-> Not yet, and I haven't tried it on a Linux desktop. Most of it is plain Node/Electron, but media (MPRIS), Wi-Fi status, the click-through transparent window on X11/Wayland, and packaging all need work. There's an issue for it: https://github.com/im-Amrith/Pulse/issues/9. Help welcome.
+> Not yet, and I haven't tried it on a Linux desktop. Since 0.3 (Tauri) it builds and starts on Linux, but nobody has tried it on a real Linux desktop yet. Media (MPRIS), Wi-Fi status, the click-through transparent window on X11/Wayland, and packaging still need work. There's an issue for it: https://github.com/im-Amrith/Pulse/issues/9. Help welcome.
 
 **"Is this official / made by Anthropic?"**
 > No. It's an independent open-source project for Claude Code. It isn't affiliated with or endorsed by Anthropic. It only uses Claude Code's public hooks.
@@ -122,13 +134,13 @@ These come after the launch. Costs are approximate; check current prices before 
 
 ### 1. Code signing
 - **Windows: Azure Trusted Signing**, about **$10/month** (Basic tier). `scripts/release.js` already supports it (`PULSE_SIGN_DLIB` + `PULSE_SIGN_METADATA`), and it could run inside `windows.yml` with secrets. Check that individual developers in your country are eligible; it has had identity-verification limits for individuals.
-- **macOS: Apple Developer Program**, **$99/year**. `mac.yml` already signs and notarizes when the secrets `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` are set.
+- **macOS: Apple Developer Program**, **$99/year**. `mac.yml` signs and notarizes when the secrets `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and `APPLE_TEAM_ID` are set. That path hasn't been tried yet.
 - **Then:** post to **r/macapps** and launch on **Product Hunt** (drafts in [posts.md](posts.md)). Both audiences are much warier of unsigned apps.
 - Total: about **$220/year** for both.
 
 ### 2. Linux build investigation
 - Tracked in [#9](https://github.com/im-Amrith/Pulse/issues/9). Cost: time only. GitHub Actions minutes for public repos are free.
-- First milestone: `npm start` usable on Ubuntu GNOME (X11), then MPRIS media, then an AppImage from electron-builder.
+- First milestone: `npm start` usable on Ubuntu GNOME (X11), then MPRIS media, then an AppImage or .deb from `tauri build`.
 
 ### 3. Sponsors tiers
 - Done: the Sponsors profile is live and `.github/FUNDING.yml` shows the Sponsor button. GitHub takes no fee on personal sponsorships.

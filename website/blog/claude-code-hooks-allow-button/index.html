@@ -77,6 +77,7 @@
     <p class="lede">Pulse shows Claude Code’s permission requests in a small island and sends your answer back. Here’s how it works: HTTP hooks, a held-open request, a token, and one trick with the Stop hook.</p>
     <div class="meta"><span>Amrithesh S Menon</span><time datetime="2026-12-10">10 December 2026</time><span>6 min read</span></div>
     <article class="post">
+      <p class="update"><strong>Update:</strong> since Pulse 0.3 the app is written in Rust (<a href="/blog/electron-to-tauri/">why</a>). The HTTP hooks and the held-open permission request work exactly as described here. The status line and the reply hook now run Pulse’s own executable (<code>--pulse-status</code>, <code>--pulse-reply</code>) instead of Node scripts. Code links in this post go to the Electron version, on the <code>electron</code> branch.</p>
       <p>When Claude Code wants to run a command, it stops and asks. If you’re in another window, you find out minutes later that nothing happened. Pulse fixes that: the request appears in a small island at the top of your screen, with <strong>Allow</strong> and <strong>Deny</strong>, and your answer goes straight back to Claude Code.</p>
       <p>There’s no plugin API or screen scraping involved. It’s Claude Code’s own <a href="https://code.claude.com/docs/en/hooks">hooks</a>, a small HTTP server on <code>127.0.0.1</code>, and one trick with the <code>Stop</code> hook. This post walks through all of it, including exactly what Pulse writes to your settings.</p>
 
@@ -174,7 +175,7 @@
         <li>a status line (<code>pulse-status.js</code>) that prints model, 5-hour and 7-day usage and context in the terminal and forwards them to the island, but <strong>only if you don’t already have a status line</strong></li>
       </ul>
       <p><strong>Disconnect</strong> removes exactly those entries and nothing else. A hook counts as Pulse’s if its URL starts with Pulse’s hook address or its command runs <code>pulse-reply.js</code>. Your own hooks and your own status line stay as they are. There’s a test for that in <code>test/hub.test.js</code>, because it’s the promise I most need to keep.</p>
-      <p>Connect and Disconnect are in <a href="https://github.com/im-Amrith/Pulse/blob/main/src/main/claude-config.js"><code>src/main/claude-config.js</code></a>, about a hundred lines, and the hub is in <a href="https://github.com/im-Amrith/Pulse/blob/main/src/main/hub.js"><code>src/main/hub.js</code></a>. If you find a way to answer a request without the token, please <a href="https://github.com/im-Amrith/Pulse/security/advisories/new">report it privately</a>.</p>
+      <p>Connect and Disconnect are in <a href="https://github.com/im-Amrith/Pulse/blob/electron/src/main/claude-config.js"><code>src/main/claude-config.js</code></a>, about a hundred lines, and the hub is in <a href="https://github.com/im-Amrith/Pulse/blob/electron/src/main/hub.js"><code>src/main/hub.js</code></a>. If you find a way to answer a request without the token, please <a href="https://github.com/im-Amrith/Pulse/security/advisories/new">report it privately</a>.</p>
       <p><em>Pulse is an independent project for Claude Code. It isn’t affiliated with or endorsed by Anthropic.</em></p>
     </article>
     <aside class="post-end">

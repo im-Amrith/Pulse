@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Pulse from Electron to Tauri: 315 MB to 74 MB · Pulse blog</title>
+<meta name="description" content="Pulse 0.3 swaps Electron for Tauri and Rust. The island page stayed the same; the app around it now uses about 74 MB on Windows and 47 MB on a Mac. What changed, what it cost, and how the numbers were measured.">
+<meta name="pulse:date" content="2026-12-20">
+<link rel="canonical" href="https://pulse-bot.dev/blog/electron-to-tauri/">
+<link rel="alternate" type="application/rss+xml" title="Pulse blog" href="https://pulse-bot.dev/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pulse">
+<meta property="og:title" content="Moving Pulse from Electron to Tauri: 315 MB to 74 MB">
+<meta property="og:description" content="Pulse 0.3 swaps Electron for Tauri and Rust. The island page stayed the same; the app around it now uses about 74 MB on Windows and 47 MB on a Mac. What changed, what it cost, and how the numbers were measured.">
+<meta property="og:url" content="https://pulse-bot.dev/blog/electron-to-tauri/">
+<meta property="og:image" content="https://pulse-bot.dev/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:author" content="Amrithesh S Menon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='20' width='56' height='24' rx='12' fill='%23171a2e'/%3E%3Cellipse cx='26' cy='32' rx='3.4' ry='5' fill='%23e9ebff'/%3E%3Cellipse cx='38' cy='32' rx='3.4' ry='5' fill='%23e9ebff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<!-- pulse:ld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Moving Pulse from Electron to Tauri: 315 MB to 74 MB",
+ "description": "Pulse 0.3 swaps Electron for Tauri and Rust. The island page stayed the same; the app around it now uses about 74 MB on Windows and 47 MB on a Mac. What changed, what it cost, and how the numbers were measured.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "url": "https://pulse-bot.dev/blog/electron-to-tauri/",
+ "mainEntityOfPage": "https://pulse-bot.dev/blog/electron-to-tauri/",
+ "image": "https://pulse-bot.dev/assets/og.jpg",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Amrithesh S Menon",
+  "url": "https://github.com/im-Amrith"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Amrithesh S Menon",
+  "url": "https://github.com/im-Amrith"
+ },
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Pulse",
+  "url": "https://pulse-bot.dev/"
+ }
+}
+</script>
+<!-- /pulse:ld -->
+</head>
+<body>
+<!-- pulse:nav -->
+<header class="nav">
+  <a class="logo" href="/" aria-label="Pulse home"><span class="mark" aria-hidden="true"><i></i><i></i></span>Pulse</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#features">Features</a>
+    <a href="/#privacy">Privacy</a>
+    <a href="/blog/" aria-current="page">Blog</a>
+  </nav>
+  <a class="btn btn-primary" href="/#download">Download</a>
+  <a class="btn btn-ghost star" href="https://github.com/im-Amrith/Pulse" target="_blank" rel="noopener" aria-label="Star Pulse on GitHub (opens in a new tab)"><svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="star-label">Star on GitHub</span></a>
+</header>
+<!-- /pulse:nav -->
+<main>
+  <div class="wrap">
+    <a class="kicker" href="/blog/" style="text-decoration:none">← Blog</a>
+    <h1>From Electron to Tauri: 315 MB to 74 MB.</h1>
+    <p class="lede">Pulse 0.3 is a Rust app built with Tauri. The island you see is the same HTML, CSS and JavaScript as before. What changed is everything around it, and that took memory on Windows from about 315 MB to about 74 MB.</p>
+    <div class="meta"><span>Amrithesh S Menon</span><time datetime="2026-12-20">20 December 2026</time><span>6 min read</span></div>
+    <article class="post">
+      <p>Pulse is a small island that hangs from the top of your screen. It shows what Claude Code is doing, lets you allow or deny its requests, and keeps music, timers and notes one hover away. Up to 0.2.2 it was an Electron app, and it used about <strong>315 MB</strong> of memory right after launch on Windows. I’d already <a href="/blog/electron-memory-530-to-315/">cut it down from 530 MB</a>, and said then that the rest was the price of Electron.</p>
+      <p>0.3 stops paying that price. It’s built with <a href="https://tauri.app">Tauri</a>: a Rust program that shows the island in the web view already built into the system (WebView2 on Windows, WebKit on macOS), instead of shipping its own copy of Chromium and Node.</p>
+
+      <h2>What stayed the same</h2>
+      <p>The island itself. Everything you look at and click is still the page in <code>src/renderer</code>: the same HTML, CSS and plain JavaScript, with no framework and no build step. The page used to talk to Electron through a preload script. Now a small <code>bridge.js</code> gives it the same <code>window.pulse</code> object on top of Tauri’s <code>invoke</code>. The rest of the page didn’t need to know.</p>
+      <p>Your data stays too. Pulse keeps settings, notes, reminders, history and its hook token in the same folder as before, so updating doesn’t disconnect Claude Code or lose your notes. The one exception is running timers, the stopwatch and the focus session. The page kept those in its own browser storage, so they start fresh.</p>
+
+      <h2>What moved to Rust</h2>
+      <p>Everything that used to run in Electron’s Node process now lives in <code>src-tauri/src</code>:</p>
+      <ul>
+        <li><strong>The hook server</strong> (<code>hub.rs</code>). It still listens on 127.0.0.1 and checks a per-install token in constant time. It still holds a permission request open until you click. Each held request is now a one-shot channel that your Allow or Deny completes.</li>
+        <li><strong>Music and volume on Windows</strong> (<code>media.rs</code>). 0.2.1 moved these from PowerShell into a separate 12 KB C# helper. Now Pulse calls the same Windows media and Core Audio APIs itself, so there’s no extra process at all.</li>
+        <li><strong>CPU, RAM and Wi-Fi</strong>, the downloads shelf, clipboard history, the phone transfer server and its QR code, lyrics and the update check. For HTTPS, Pulse uses the system’s own TLS (SChannel on Windows, Secure Transport on macOS) instead of shipping one.</li>
+      </ul>
+
+      <h2>The hook commands got much lighter</h2>
+      <p>Two of Pulse’s Claude Code hooks are commands, not HTTP calls: the status line, and a background Stop hook that lets you reply to Claude from the island. In the Electron version, both started the <em>whole Electron executable</em> in Node mode (<code>ELECTRON_RUN_AS_NODE</code>), so people didn’t need Node installed. That worked, but it meant booting a large runtime every time Claude Code refreshed the status line.</p>
+      <p>Now Claude Code runs <code>Pulse --pulse-status</code> and <code>Pulse --pulse-reply</code>. The executable checks for those flags first thing, talks to the island over one local HTTP request, and exits, without ever creating a window. The first time 0.3 starts, it swaps the old Node commands in your Claude Code settings for the new ones and leaves everything else alone.</p>
+
+      <h2>The one hard part: clicking through the window</h2>
+      <p>The island’s window is much bigger than the island, so it has room to unfold. When it’s folded, clicks next to the pill have to reach whatever is underneath. Electron has <code>setIgnoreMouseEvents(true, { forward: true })</code>: the window ignores clicks but still gets mouse moves, so the page knows when you hover over the pill.</p>
+      <p>Tauri can ignore clicks, but it doesn’t forward mouse moves. So Pulse does it the other way round. The page tells Rust where the visible island is, working it out from the island’s CSS <code>clip-path</code>, which is how it changes shape. Rust checks the cursor every 80 ms. When the cursor is over the island, the window takes the mouse. When it leaves, clicks go through again. Checking a point against a rectangle 12 times a second costs next to nothing.</p>
+
+      <h2>The numbers, honestly</h2>
+      <p>Measured 8 seconds after launch, island folded, with nothing playing:</p>
+      <table>
+        <thead><tr><th></th><th>Electron (0.2.2)</th><th>Tauri (0.3)</th></tr></thead>
+        <tbody>
+          <tr><td>Windows, memory</td><td>~280–315 MB</td><td>~74 MB</td></tr>
+          <tr><td>macOS, memory</td><td>not measured the same way</td><td>~47 MB</td></tr>
+          <tr><td>Windows download</td><td>~120 MB zip</td><td>~2 MB zip</td></tr>
+          <tr><td>Mac download</td><td></td><td>~6 MB dmg (Intel + Apple Silicon)</td></tr>
+        </tbody>
+      </table>
+      <p>Where those numbers come from:</p>
+      <ul>
+        <li><strong>Windows:</strong> 74 MB is the private working set (what Task Manager’s Memory column shows) of Pulse and its six WebView2 processes, summed on a GitHub Actions Windows machine. Pulse itself is 10 MB, and the biggest WebView2 process is 24 MB. On my own PC, Task Manager showed the new version’s WebView2 group at 74 MB, next to the old Electron build at 279 MB.</li>
+        <li><strong>macOS:</strong> 47 MB is the <code>footprint</code> of Pulse (14 MB) plus its WebKit content (28 MB) and networking (5 MB) processes, on a GitHub Actions Mac.</li>
+        <li><strong>The fine print:</strong> counting memory that’s shared with the system, Windows reports 332 MB for the same processes. Much of that is the WebView2 runtime, which Edge and other apps also use, so it isn’t all Pulse’s. The Electron numbers come from Task Manager on a real PC, not the same script. The scripts are in <code>scripts/ci/</code>, and CI prints the numbers on every pull request, so you can check them yourself.</li>
+      </ul>
+
+      <h2>What it cost</h2>
+      <ul>
+        <li><strong>Clicking a notification no longer opens the island.</strong> Tauri’s notification plugin can’t tell the app about the click yet.</li>
+        <li><strong>The demo recording mode is gone</strong> for now. It depended on Electron.</li>
+        <li><strong>On macOS the island is a normal window</strong> set to float above full-screen apps, instead of an Electron panel. It shows on every Space, but it may behave a little differently.</li>
+        <li><strong>Contributors need Rust</strong> as well as Node to build it. The page still needs no build step.</li>
+        <li><strong>Linux</strong> builds and starts now, but nobody has tried it on a real Linux desktop yet.</li>
+      </ul>
+      <p>The builds still aren’t code-signed, so Windows and macOS will warn you the first time.</p>
+
+      <h2>What I took away</h2>
+      <ul>
+        <li><strong>If your app is mostly a web page, the runtime is most of the memory.</strong> Electron was the right way to ship the first version quickly. Keeping the page plain HTML, CSS and JavaScript with no framework is what made moving it cheap.</li>
+        <li><strong>Count every process, not just yours.</strong> WebView2 runs several processes, and Task Manager groups them under “WebView2 Manager”, not under your app.</li>
+        <li><strong>Say which number you mean.</strong> Private memory, working set and footprint can differ several times over for the same app, so this post says which one each number is.</li>
+      </ul>
+      <p>The Rust code is in <a href="https://github.com/im-Amrith/Pulse/tree/main/src-tauri"><code>src-tauri</code></a>, and the last Electron version is on the <a href="https://github.com/im-Amrith/Pulse/tree/electron"><code>electron</code> branch</a>. If you can make it lighter still, pull requests are very welcome.</p>
+    </article>
+    <aside class="post-end">
+      <p>Pulse is free and open source for Windows and macOS. It’s an independent project for Claude Code, not affiliated with or endorsed by Anthropic.</p>
+      <div class="row"><a class="btn btn-primary" href="/#download">Download Pulse</a><a class="btn btn-ghost" href="https://github.com/im-Amrith/Pulse" target="_blank" rel="noopener">Read the code on GitHub</a></div>
+    </aside>
+  </div>
+</main>
+<!-- pulse:footer -->
+<footer>
+  <div class="foot-row"><span>Pulse for Windows and macOS. Free and open source (MIT). Made by Amrithesh S Menon.</span><a class="btn btn-ghost star" href="https://github.com/im-Amrith/Pulse" target="_blank" rel="noopener" aria-label="Star Pulse on GitHub (opens in a new tab)"><svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="star-label">Star on GitHub</span></a></div>
+  <nav class="foot-links" aria-label="More"><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="/terms">Terms of use</a><a href="https://github.com/im-Amrith/Pulse">Source code</a><a href="https://github.com/im-Amrith/Pulse-releases/releases">Release notes</a></nav>
+  <span class="disclaimer">Pulse is an independent project and is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</span>
+</footer>
+<!-- /pulse:footer -->
+</body>
+</html>

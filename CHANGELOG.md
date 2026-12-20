@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The status line and the reply hook now run Pulse's own executable (`--pulse-status`, `--pulse-reply`) instead of Node scripts.
 
 ### Not carried over yet
+- Running timers, the stopwatch and a focus session in progress start fresh after updating from 0.2.x. The page kept them in Electron's browser storage. Notes, reminders, settings and history do carry over.
 - Clicking a notification no longer opens the island (Tauri's notifications can't report clicks yet). The update notification now says to open Settings instead.
 - The demo recording mode (`npm run film`) was part of the Electron app and is gone for now.
 

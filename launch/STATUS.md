@@ -1,9 +1,15 @@
 # Launch status
 
 Where the Pulse launch stands: what's been done, what's waiting on you (Amrithesh), and what Claude does next.
-Last updated: 10 December 2026. **Launch: today, Thursday 10 December 2026, Show HN at 19:00 IST.**
+Last updated: 20 December 2026 (Tauri update below; the rest is from 10 December). **Launch: today, Thursday 10 December 2026, Show HN at 19:00 IST.**
 
 **Nothing has been posted yet.** pulse-bot.dev is live with the 60 fps promo; the website PR (#11, star button and blog) and this launch kit (#12) are still open.
+
+> **Update, 20 December 2026: Pulse is now a Tauri (Rust) app.**
+> - **What's merged:** the rewrite ([#22](https://github.com/im-Amrith/Pulse/pull/22)) and parallel sessions ([#23](https://github.com/im-Amrith/Pulse/pull/23)) are on `main`. The last Electron version is on the [`electron`](https://github.com/im-Amrith/Pulse/tree/electron) branch.
+> - **Measured memory:** about 74 MB on Windows (your Task Manager and CI) and 47 MB on a CI Mac, down from about 280–315 MB with Electron.
+> - **Release:** 0.3.0 isn't released yet. Until it is, the downloads and the live site still describe the Electron version.
+> - **Branch `claude/tauri-site-posts`:** updates the site, the blog (a new post, *From Electron to Tauri*), the posts, the Shorts and the plan for 0.3. Merge it only after 0.3.0 is published, because pushing `website/**` to `main` deploys the site. See [plan.md → After 0.3.0](plan.md#after-030-tauri-is-released).
 
 > **Testing on a Mac:** Amrithesh works on Windows and has no Mac. Mac changes are reviewed from the code and the macOS CI job (`macos-15`), plus a friend's Mac when a real-device check is needed. Commands in this file are written for Windows.
 
@@ -181,8 +187,8 @@ Run the `gh api` commands in [plan.md](plan.md#measuring) once a day and note th
 | When | What |
 | --- | --- |
 | When you say so (C) | Add `.github/FUNDING.yml` (`github: im-Amrith`) on a branch and open a PR |
-| If @laozhej doesn't take the `loadToken()` fix | Fix it on a branch: `fs.chmodSync(file, 0o600)` after writing (`mode` only applies when Node creates the file), plus a test for replacing an existing bad token. No effect on Windows, which ignores POSIX modes. |
-| Next release (0.3.0) | Electron 42 (#20) plus #18 and #19. Build both apps from the workflows, then a friend's Mac check: the island works, a reminder shows (as a notification or in the pill), RAM matches Activity Monitor. |
+| `loadToken()` permissions | Done in the Rust rewrite: `store.rs` creates the token file with mode 0600 on macOS and Linux. |
+| Next release (0.3.0) | Now the Tauri rewrite. Build both apps from the Windows and Mac build workflows on `main`, publish them on Pulse-releases (your step), then merge `claude/tauri-site-posts` so the site and blog match. |
 | After you've edited the drafts | Fold your edits into `launch/` and the blog posts, re-check limits (titles, tweets), and push |
 | Before #11 is merged | Re-check the blog after your edits, and confirm with you that the secrets are set |
 | After #11 is merged | Check https://pulse-bot.dev shows the star button, the blog and the three posts, that the OG image appears, and that the Actions run deployed (or skipped cleanly) |

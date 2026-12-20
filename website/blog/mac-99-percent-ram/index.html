@@ -77,6 +77,7 @@
     <p class="lede">Pulse 0.2.2 fixed a RAM readout that showed about 99% on every Mac. The Mac was fine; the maths was wrong. Here’s how Activity Monitor really counts memory, and how to read the same number from vm_stat.</p>
     <div class="meta"><span>Amrithesh S Menon</span><time datetime="2026-12-10">10 December 2026</time><span>5 min read</span></div>
     <article class="post">
+      <p class="update"><strong>Update:</strong> since Pulse 0.3 the app is written in Rust (<a href="/blog/electron-to-tauri/">why</a>). It still counts Mac memory the way this post describes, from <code>vm_stat</code>, in <a href="https://github.com/im-Amrith/Pulse/blob/main/src-tauri/src/system.rs"><code>src-tauri/src/system.rs</code></a>. Code links below go to the Electron version, on the <code>electron</code> branch.</p>
       <p>Pulse’s panel has a small <code>CPU 11%  RAM 41%</code> readout in its header. Soon after the Mac version came out, the RAM figure on Macs showed about <strong>99%</strong>, all the time, on machines with plenty of memory to spare. The Mac was fine. My maths was wrong. Version 0.2.2 fixed it, and the fix is a nice small lesson in how macOS uses memory.</p>
 
       <figure>
@@ -175,7 +176,7 @@ if (mac &amp;&amp; ++tick % 3 === 0) readVm(); // every 6 s is plenty for a perc
 
       <h2>The takeaway</h2>
       <p>“Free memory” means different things on different systems. On a Mac, low free memory is normal and healthy. If you want a number that matches what people see in Activity Monitor, count what’s actually in use, App + Wired + Compressed, and leave the cache out. And if what you really want to know is “is this Mac short of memory?”, the better signal is Activity Monitor’s <strong>Memory Pressure</strong> graph, not any percentage.</p>
-      <p>The fix shipped in <a href="https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.2">Pulse 0.2.2</a>. The code is in <a href="https://github.com/im-Amrith/Pulse/blob/main/src/main/system.js"><code>src/main/system.js</code></a>.</p>
+      <p>The fix shipped in <a href="https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.2">Pulse 0.2.2</a>. The code is in <a href="https://github.com/im-Amrith/Pulse/blob/electron/src/main/system.js"><code>src/main/system.js</code></a>.</p>
     </article>
     <aside class="post-end">
       <p>Pulse is free and open source for Windows and macOS. It’s an independent project for Claude Code, not affiliated with or endorsed by Anthropic.</p>

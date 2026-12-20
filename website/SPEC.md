@@ -32,7 +32,7 @@ ink #171a2e, well #0f1222, paper #f2f0ff, mist #a9aecb, faint #6c7194, brand #8d
 - [x] Footage: shelf #16 (blue ribbon, behind the pinned stage) and #26 (lit doorway, behind Download), self-hosted
 - [x] Product shots captured with invented demo data only, default Ink theme, transparent background
 - [x] index.html built (Three.js capsule, GSAP ScrollTrigger, Lenis)
-- [x] Pulse packaged by hand (Electron runtime renamed Pulse.exe, app in resources/app, English locales only), zipped to 120 MB
+- [x] Pulse packaged by `npm run release` (from 0.3: the Tauri `Pulse.exe` plus LICENSE and TERMS, zipped to about 2 MB; up to 0.2.2 it was the Electron runtime, zipped to 120 MB)
 - [x] Screenshot-and-fix pass in the built-in browser at 1440×900 and 375×812
 
 ## Before publishing
