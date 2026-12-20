@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Parallel sessions.** When several Claude Code chats or terminals run at once, the Claude page shows a tab for each one, with a dot for its state, and the folded pill shows how many are live. Sessions in the same folder are numbered in the order they started ("aurora-web 1", "aurora-web 2"). Home sums them up, and each permission card names its session. The page stays on the session you picked until you switch, and only a session that needs you takes over.
+
 ### Changed
 - **Pulse is now a Rust app built with [Tauri](https://tauri.app) instead of Electron.** It uses the web view that's already on your system (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium. On Windows it uses about 74 MB with the island folded, down from about 280–315 MB. The Windows download is about 2 MB. The island page and its features are the same. Your settings, history and Claude Code connection carry over; on first start Pulse quietly points the hooks at its new executable.
 - Windows: now playing and volume are read inside Pulse, so the separate media helper (and the PowerShell fallback) are gone.

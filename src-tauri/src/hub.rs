@@ -150,6 +150,8 @@ pub struct Session {
     pub started_at: u64,
     pub ended_at: u64,
     pub updated_at: u64,
+    /// Counts up as Pulse meets new sessions, so the island can number and order them by when they started.
+    pub order: u64,
     pub context: Option<f64>,
     steps: Vec<Step>,
     files: Vec<String>,
@@ -165,9 +167,12 @@ pub struct Session {
     holding: bool,
 }
 
+static SESSION_ORDER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
 impl Session {
     fn new(id: &str) -> Self {
         Session {
+            order: SESSION_ORDER.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             id: id.into(), state: "idle", label: "Ready".into(), project: String::new(), cwd: String::new(),
             prompt: String::new(), model: String::new(), started_at: 0, ended_at: 0, updated_at: now_ms(),
             context: None, steps: vec![], files: vec![], commands: vec![], diff: None, output: None,
@@ -275,6 +280,9 @@ impl Hub {
     async fn on_request(self: Arc<Self>, req: Request<Incoming>) -> Response<Full<Bytes>> {
         let route = req.uri().path().to_string();
         if req.method() != Method::POST || ![ROUTE_HOOK, ROUTE_STATUS, ROUTE_WAIT].contains(&route.as_str()) || !self.authorized(&req) {
+            // Read the (capped) body first: closing with unread data makes some systems (macOS) reset the
+            // connection, and the caller would see a reset instead of the 403.
+            let _ = Limited::new(req.into_body(), MAX_BODY).collect().await;
             return respond(StatusCode::FORBIDDEN, None);
         }
         let body = match Limited::new(req.into_body(), MAX_BODY).collect().await {
@@ -852,6 +860,48 @@ mod tests {
         assert_eq!(list[0]["commands"], 1);
         h.handle_event(&ev("s1", "SessionEnd", json!({})), false);
         assert!(h.snapshot()["sessions"].as_array().unwrap().is_empty());
+    }
+
+    #[test]
+    fn keeps_parallel_sessions_apart() {
+        let h = hub(None, None);
+        let _rt = start(&h);
+        let port = h.port;
+        // Two chats in the same folder and one in another, all running at once.
+        h.handle_event(&ev("a", "UserPromptSubmit", json!({ "prompt": "Fix the Navbar" })), false);
+        h.handle_event(&ev("b", "UserPromptSubmit", json!({ "prompt": "Add a footer", "cwd": "/home/me/aurora-web" })), false);
+        h.handle_event(&ev("c", "UserPromptSubmit", json!({ "prompt": "Write tests", "cwd": "/home/me/aurora-api" })), false);
+        h.handle_event(&ev("c", "Stop", json!({ "last_assistant_message": "Done.", "cwd": "/home/me/aurora-api" })), false);
+        let ask = |id: &'static str, cmd: &'static str| std::thread::spawn(move || post(port, ROUTE_HOOK, TOKEN, &ev(id, "PermissionRequest", json!({ "tool_name": "Bash", "tool_input": { "command": cmd } }))));
+        let ta = ask("a", "npm test");
+        let tb = ask("b", "npm run build");
+        for _ in 0..300 {
+            let held = h.snapshot()["sessions"].as_array().unwrap().iter().filter(|x| x["holding"] == true).count();
+            if held == 2 { break; }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        let snap = h.snapshot();
+        let list = snap["sessions"].as_array().unwrap();
+        assert_eq!(list.len(), 3);
+        assert_eq!(session(&h, "a")["pending"]["detail"], "npm test");
+        assert_eq!(session(&h, "b")["pending"]["detail"], "npm run build");
+        assert_eq!(session(&h, "c")["state"], "finished");
+        assert_eq!(session(&h, "c")["project"], "aurora-api");
+        let order = |id| session(&h, id)["order"].as_u64().unwrap();
+        assert!(order("a") < order("b") && order("b") < order("c"), "sessions are numbered in the order they started");
+        // Answering one leaves the other waiting.
+        h.deny("b").unwrap();
+        let (_, body) = tb.join().unwrap();
+        assert!(body.contains("deny"));
+        assert_eq!(session(&h, "a")["holding"], true);
+        assert_eq!(session(&h, "a")["state"], "asking");
+        h.allow("a").unwrap();
+        let (_, body) = ta.join().unwrap();
+        assert!(body.contains("allow") && body.contains("npm test"));
+        // Ending one session doesn't touch the others.
+        h.handle_event(&ev("b", "SessionEnd", json!({})), false);
+        let ids: Vec<String> = h.snapshot()["sessions"].as_array().unwrap().iter().map(|x| x["id"].as_str().unwrap().to_string()).collect();
+        assert!(ids.contains(&"a".into()) && ids.contains(&"c".into()) && !ids.contains(&"b".into()));
     }
 
     #[test]

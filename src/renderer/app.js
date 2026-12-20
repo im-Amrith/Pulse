@@ -52,6 +52,38 @@ const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now'
 const resetMs = r => { if (!r) return 0; const t = typeof r === 'number' ? (r < 1e12 ? r * 1000 : r) : Date.parse(r); return Math.max(0, t - Date.now()); };
 const isToday = t => new Date(t).toDateString() === new Date().toDateString();
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// ---- parallel Claude Code sessions ----
+// The hub keys sessions by Claude Code's session id, so every chat or terminal is tracked on its own.
+let claudeSel = null, autoSel = null; // picked in the switcher / picked for you
+const RANK = { asking: 4, failed: 3, working: 2, finished: 1 };
+const liveSessions = () => (S?.hub.sessions || []).filter(s => s.state !== 'idle');
+// Tabs and numbers follow the order the sessions started in, so they don't move around.
+const inSeenOrder = list => [...list].sort((a, b) => (a.order || 0) - (b.order || 0));
+// The session you picked while it's live. Otherwise the one already shown, unless another needs you more.
+function shownSession() {
+  const live = liveSessions();
+  const picked = live.find(s => s.id === claudeSel);
+  if (picked) return picked;
+  const best = live[0], prev = live.find(s => s.id === autoSel);
+  if (prev && (RANK[prev.state] || 0) >= (RANK[best.state] || 0)) return prev;
+  autoSel = best?.id ?? null;
+  return best;
+}
+// Project name, numbered in the order they started when two sessions share a folder name ("aurora-web 2").
+function sessionName(s, list = liveSessions()) {
+  const name = s.project || 'Claude Code';
+  const same = inSeenOrder(list.filter(x => (x.project || 'Claude Code') === name));
+  return same.length > 1 && same.includes(s) ? `${name} ${same.indexOf(s) + 1}` : name;
+}
+// A row of tabs above the Claude page when more than one session is live.
+function withSessionTabs(view, shown) {
+  const all = inSeenOrder(liveSessions());
+  if (all.length < 2) return view;
+  const tabs = h('div', { class: 'sess-tabs', role: 'tablist', 'aria-label': 'Claude Code sessions' }, all.map(x =>
+    h('button', { class: `sess ${x.id === shown.id ? 'on' : ''}`, role: 'tab', 'aria-selected': String(x.id === shown.id), title: x.prompt || x.cwd || '',
+      onclick: () => { claudeSel = x.id; render(); } }, h('i', { class: `sdot ${x.state}` }), h('span', { class: 'ellipsis', text: sessionName(x, all) }))));
+  return h('div', { class: 'with-tabs' }, tabs, view);
+}
 const go = id => { current = id; menuOpen = false; clearError(); render(); };
 const artStyle = a => (a ? `background-image:url("${a.replace(/"/g, '')}")` : '');
 
@@ -390,6 +422,8 @@ function renderPill() {
     right.append(h('span', { class: 'eq' }, h('i'), h('i'), h('i'), h('i')));
     if (showLyricsInPill()) mode = 'lyrics';
   } else mode = 'idle';
+  const n = liveSessions().length;
+  if (n > 1 && top && top.state !== 'idle') left.append(h('span', { class: 'pill-count', title: `${n} Claude Code sessions`, text: String(n) }));
   if (mode !== pillMode) { pillMode = mode; island.classList.add('springy'); }
   island.classList.toggle('wide', mode === 'wide' || mode === 'notice');
   island.classList.toggle('lyrics', mode === 'lyrics');
@@ -448,7 +482,7 @@ function askCard(s) {
   const p = s.pending;
   const head = h('div', { class: 'ask-head' },
     h('b', { text: p.kind === 'plan' ? 'Review the plan' : p.kind === 'ask' ? 'Claude has a question' : `Allow ${p.tool}?` }),
-    h('span', { text: s.project || 'Claude Code' }));
+    h('span', { text: sessionName(s) }));
   if (p.kind === 'tool') {
     return h('div', { class: 'ask' }, head, h('pre', { text: p.detail }),
       h('div', { class: 'row end' },
@@ -496,9 +530,16 @@ function limitBar() {
 }
 function renderHome() {
   const jobs = S.history.filter(e => isToday(e.at) && e.result === 'done').length;
-  const top = S.hub.sessions.find(s => s.state !== 'idle');
+  const live = liveSessions();
+  const top = live[0];
   let say, sub, action = null;
-  if (!S.claude.connected && !top) {
+  if (live.length > 1 && top.state !== 'asking') {
+    const working = live.filter(s => s.state === 'working').length;
+    say = working ? `${plural(working, 'session')} working` : `${plural(live.length, 'session')} finished`;
+    if (working && working < live.length) say += `, ${live.length - working} done`;
+    sub = live.map(s => sessionName(s, live)).join(' · ');
+    action = h('button', { class: 'btn', text: 'Watch them', onclick: () => go('claude') });
+  } else if (!S.claude.connected && !top) {
     say = 'Connect Claude Code to get started.'; sub = 'Pulse follows your sessions through local hooks. Nothing leaves this PC.';
     action = h('button', { class: 'btn primary', text: 'Connect Claude Code', onclick: () => act(() => pulse.connect()) });
   } else if (top?.state === 'working') {
@@ -563,12 +604,12 @@ function renderClaude() {
       claudeSide()));
     return;
   }
-  const top = S.hub.sessions.find(s => s.state !== 'idle');
+  const top = shownSession();
   if (top?.state === 'working') { renderWork(top); return; }
   const jobs = S.history.filter(e => isToday(e.at) && e.result === 'done').length;
   const left = h('div', { class: 'claude-left' });
   if (top) {
-    left.append(h('div', { class: 'where', text: top.project || 'Claude Code' }),
+    left.append(h('div', { class: 'where', text: sessionName(top) }),
       h('h2', { class: 'say sm', text: { asking: 'Waiting for you', finished: 'Finished', failed: 'Failed' }[top.state] || top.label }));
     if (top.lastMessage && !top.holding) left.append(h('div', { class: 'well live-msg', text: top.lastMessage }));
     if (top.canReply) {
@@ -584,7 +625,8 @@ function renderClaude() {
     left.append(h('div', { class: 'jobs' }, S.history.slice(0, 6).map(e => h('div', { class: 'job', title: e.summary || e.prompt },
       h('i', { class: e.result }), h('span', { class: 'ellipsis', text: e.prompt }), h('time', { text: ago(e.at) })))));
   }
-  page.append(h('div', { class: 'claude' }, left, claudeSide()));
+  const view = h('div', { class: 'claude' }, left, claudeSide());
+  page.append(top ? withSessionTabs(view, top) : view);
 }
 function claudeSide() {
   const model = h('select', { onchange: e => act(() => pulse.setModel(e.target.value)) },
@@ -630,16 +672,16 @@ function renderWork(s) {
       h('div', { class: 'ln out' }, h('em'), h('span', { text: last?.target || 'Working out a plan' })));
   }
   const total = s.stepCount || s.steps.length;
-  page.append(h('div', { class: 'work' },
+  page.append(withSessionTabs(h('div', { class: 'work' },
     h('div', { class: 'work-left' },
-      h('div', { class: 'where', text: s.project || 'Claude Code' }),
+      h('div', { class: 'where', text: sessionName(s) }),
       h('div', { class: 'timer', 'data-tick': s.startedAt, text: fmt((Date.now() - s.startedAt) / 1000) }),
       h('div', { class: 'doing' }, DOING[last?.kind] || 'Thinking', h('span', { text: total ? `, step ${total}` : '' })),
       s.prompt ? h('div', { class: 'asked ellipsis', text: `“${s.prompt}”` }) : null),
     card,
     h('div', { class: 'ticks', title: 'One mark per step: short for reading, tall for edits, green for commands' },
       s.steps.map((st, i) => h('i', { class: `${st.kind} ${st.status === 'failed' ? 'failed' : ''} ${i === s.steps.length - 1 && st.status === 'running' ? 'now' : ''}` })),
-      h('span', { class: 'legend', text: plural(s.files.length, 'file') + ' changed' }))));
+      h('span', { class: 'legend', text: plural(s.files.length, 'file') + ' changed' }))), s));
 }
 
 // ======================= Music =======================
