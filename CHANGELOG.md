@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
-- **Pulse is now a Rust app built with [Tauri](https://tauri.app) instead of Electron.** It uses the web view that's already on your system (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium. On Windows it uses about 74 MB with the island folded, down from about 280–315 MB, and the download is about 2 MB instead of about 100 MB. The island page and its features are the same. Your settings, history and Claude Code connection carry over; on first start Pulse quietly points the hooks at its new executable.
+- **Pulse is now a Rust app built with [Tauri](https://tauri.app) instead of Electron.** It uses the web view that's already on your system (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium. On Windows it uses about 74 MB with the island folded, down from about 280–315 MB. The Windows download is about 2 MB. The island page and its features are the same. Your settings, history and Claude Code connection carry over; on first start Pulse quietly points the hooks at its new executable.
 - Windows: now playing and volume are read inside Pulse, so the separate media helper (and the PowerShell fallback) are gone.
 - The status line and the reply hook now run Pulse's own executable (`--pulse-status`, `--pulse-reply`) instead of Node scripts.
 
