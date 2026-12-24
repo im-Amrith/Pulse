@@ -1,15 +1,16 @@
 # Launch status
 
 Where the Pulse launch stands: what's been done, what's waiting on you (Amrithesh), and what Claude does next.
-Last updated: 20 December 2026 (Tauri update below; the rest is from 10 December). **Launch: today, Thursday 10 December 2026, Show HN at 19:00 IST.**
+Last updated: 24 December 2026 (0.3.0 update below; the rest is from 10 December). **Launch:** the X thread is out; the rest starts after 0.3.0 ([plan](plan.md#the-remaining-launch)).
 
-**Nothing has been posted yet.** pulse-bot.dev is live with the 60 fps promo; the website PR (#11, star button and blog) and this launch kit (#12) are still open.
+(10 December:) pulse-bot.dev is live with the 60 fps promo; the website PR (#11, star button and blog) and this launch kit (#12) are still open.
 
-> **Update, 20 December 2026: Pulse is now a Tauri (Rust) app.**
-> - **What's merged:** the rewrite ([#22](https://github.com/im-Amrith/Pulse/pull/22)) and parallel sessions ([#23](https://github.com/im-Amrith/Pulse/pull/23)) are on `main`. The last Electron version is on the [`electron`](https://github.com/im-Amrith/Pulse/tree/electron) branch.
-> - **Measured memory:** about 74 MB on Windows (your Task Manager and CI) and 47 MB on a CI Mac, down from about 280–315 MB with Electron.
-> - **Release:** 0.3.0 isn't released yet. Until it is, the downloads and the live site still describe the Electron version.
-> - **Branch `claude/tauri-site-posts`:** updates the site, the blog (a new post, *From Electron to Tauri*), the posts, the Shorts and the plan for 0.3. Merge it only after 0.3.0 is published, because pushing `website/**` to `main` deploys the site. See [plan.md → After 0.3.0](plan.md#after-030-tauri-is-released).
+> **Update, 24 December 2026: Pulse 0.3.0 (Tauri, Rust) is built and waiting for you to publish it.**
+> - **Built:** both builds came from `main` (commit 1834e8b) on GitHub Actions, and both passed their smoke tests. Memory in that run was 77 MB on Windows and 51 MB on the Mac.
+> - **Your step:** publish the release on Pulse-releases. Claude's session can't create releases or download build files. The notes, file links and checksums are in [release-0.3.0.md](release-0.3.0.md).
+> - **Then:** tell Claude, who checks the release and merges the website PR ([#24](https://github.com/im-Amrith/Pulse/pull/24)). That deploys the site with version 0.3.0, the new download sizes and the new blog post.
+> - **Posted so far:** only the X thread. Everything else follows [plan.md → The remaining launch](plan.md#the-remaining-launch).
+> - **The Electron version** stays on the [`electron`](https://github.com/im-Amrith/Pulse/tree/electron) branch.
 
 > **Testing on a Mac:** Amrithesh works on Windows and has no Mac. Mac changes are reviewed from the code and the macOS CI job (`macos-15`), plus a friend's Mac when a real-device check is needed. Commands in this file are written for Windows.
 

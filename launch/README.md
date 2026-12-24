@@ -9,6 +9,7 @@ Everything for launching Pulse, kept in the open. Nothing here is posted automat
 | [shorts.md](shorts.md) | 15 hooks with captions and hashtags for Reels/Shorts/TikTok, YouTube titles and descriptions, 5 follow-up short ideas |
 | [STATUS.md](STATUS.md) | What's done, what's waiting on Amrithesh, and what Claude does next |
 | [devto/](devto/) | The five blog posts for dev.to and Hashnode, with `canonical_url` pointing to pulse-bot.dev |
+| [release-0.3.0.md](release-0.3.0.md) | Release notes, file links and checksums for Pulse 0.3.0 |
 
 The originals of the blog posts live at https://pulse-bot.dev/blog/ (source in `website/blog/`).
 

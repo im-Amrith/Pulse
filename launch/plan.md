@@ -19,42 +19,41 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 - [ ] Download both builds from the website on a clean machine (or a fresh user account) and run through the install steps once
 - [ ] Note your baseline numbers (see [Measuring](#measuring)): stars, release downloads, site visits
 
-## The two weeks
+## Where things stand (24 December 2026)
 
-| Day | Date | What | When (IST) | When (US) | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Thu 10 Dec | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
-| 1 | Thu 10 Dec | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
-| 1 | Thu 10 Dec | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
-| 2 | Fri 11 Dec | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
-| 2 | Fri 11 Dec | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
-| 3 | Sat 12 Dec | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
-| 4 | Sun 13 Dec | Rest. Answer comments, triage new issues. | | | |
-| 5 | Mon 14 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
-| 5 | Mon 14 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
-| 6 | Tue 15 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
-| 7 | Wed 16 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
-| 7 | Wed 16 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
-| 8 | Thu 17 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
-| 8 | Thu 17 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
-| 9 | Fri 18 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
-| 10 | Sat 19 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
-| 11 | Sun 20 Dec | Rest. | | | |
-| 12 | Mon 21 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
-| 13 | Tue 22 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
-| 14 | Wed 23 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
+- **Posted:** the X thread (written for the Electron version, ~315 MB).
+- **Not posted yet:** Show HN, Reddit, the Claude Discord, awesome-claude-code, dev.to / Hashnode, the Shorts and YouTube.
+- **0.3.0 (Tauri)** is the version to launch with. The drafts in [posts.md](posts.md) already use its numbers.
 
-### After 0.3.0 (Tauri) is released
+The original two-week dates (10–23 December) have passed. Use this order instead, counting from the day 0.3.0 is out.
 
-Do these only once 0.3.0 is published on Pulse-releases, so the download matches what the posts say. Keep the same spacing rules.
+**When to start:** HN and Reddit are quiet between Christmas and New Year. Day 1 on **Monday 4 January** gives the posts the best chance. If you'd rather start sooner, any weekday works, but expect fewer readers.
 
-| Order | What | Notes |
-| --- | --- | --- |
-| 1 | Merge the website changes | Pushing `website/**` to `main` deploys the site, including the new post [electron-to-tauri](../website/blog/electron-to-tauri/index.html). |
-| 2 | X post | One tweet, not a new thread: "Pulse 0.3 is out. Same island, rebuilt on Tauri + Rust: ~315 MB → ~74 MB on Windows, 2 MB download." Link the blog post. |
-| 3 | dev.to / Hashnode: **Electron → Tauri post** | [devto/electron-to-tauri.md](devto/electron-to-tauri.md), a day after the site post. |
-| 4 | Short #12 ("315 MB → 74 MB") | Two days later. |
-| 5 | Maybe: a second Show HN | Only if the first one got little attention. HN allows a repost when something meaningful changed. Lead with the rewrite and the measured numbers, and say what you lost (see the "What it cost" part of the post). |
+## The remaining launch
+
+| Day | What | When (IST) | When (US) | Notes |
+| --- | --- | --- | --- | --- |
+| 0 | **0.3.0 released**, site updated | | | Done once the website PR is merged. Check that https://pulse-bot.dev shows version 0.3.0 and the new blog post. |
+| 0 | **X follow-up** | any time | | Reply to your own thread (or quote it): "Pulse 0.3 is out. Same island, rebuilt on Tauri + Rust: ~315 MB → ~74 MB on Windows, 2 MB download." Link the blog post. Not a new thread. |
+| 1 | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once ([posts.md](posts.md#1-show-hn)). Keep the evening free for the first 3–4 hours of questions. |
+| 1 | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
+| 2 | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
+| 2 | **awesome-claude-code** submission | any time | | Eligible now. Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
+| 3 | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
+| 4 | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
+| 4 | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
+| 5 | Rest. Answer comments, triage issues. | | | |
+| 6 | **r/SideProject** | 20:30 | 10:00 ET | The story version, now with the Electron → Tauri move. |
+| 6 | dev.to / Hashnode: **Electron → Tauri post** | 18:30 | 08:00 ET | [devto/electron-to-tauri.md](devto/electron-to-tauri.md). |
+| 7 | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Skip if it's already up. |
+| 8 | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
+| 8 | Short #12 ("315 MB → 74 MB") | 21:30 | 11:00 ET | Pairs with the Tauri post. |
+| 10 | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. |
+| 11 | Short #2 | 21:30 | 11:00 ET | Hook #1. |
+| 12 | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | Optional. |
+| 14 | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion. Then plan the next release from the issues. |
+
+Dropped from the old plan: the Electron memory post on dev.to and Short #9 (530 → 315 MB). They're about the old Electron app, and the Tauri post and Short #12 tell the newer story. Use them later if you like; they're still accurate about 0.2.1.
 
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.

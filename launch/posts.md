@@ -211,6 +211,8 @@ Wait until the Mac build is signed and notarized (see [plan.md](plan.md#later-no
 
 ## 3. X / Twitter thread
 
+> **Posted** (before 0.3, so it describes the Electron version). Don't repost it. When 0.3.0 is out, reply to it with the follow-up in [plan.md](plan.md#the-remaining-launch). The thread below is kept as a record, with tweet 6 updated for 0.3 in case you reuse it.
+
 Attach `promo/final/pulse-promo-1920x1080.mp4` to tweet 1 (30 s). Post from your account; reply-chain the rest.
 
 **1/**
