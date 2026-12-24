@@ -77,6 +77,7 @@
     <p class="lede">Pulse 0.2.1 uses about 40% less memory than 0.2.0. Most of the saving came from outside the Electron app: a PowerShell bridge became a 12 KB C# program, built with the compiler that ships with Windows.</p>
     <div class="meta"><span>Amrithesh S Menon</span><time datetime="2026-12-10">10 December 2026</time><span>6 min read</span></div>
     <article class="post">
+      <p class="update"><strong>Update:</strong> Pulse 0.3 isn’t an Electron app any more. It moved to Tauri and Rust and uses about 74 MB on Windows. The full story is in <a href="/blog/electron-to-tauri/">Moving Pulse from Electron to Tauri</a>. This post is about 0.2.1, and its code links go to the <code>electron</code> branch.</p>
       <p>Pulse is a small island that hangs from the top of your screen. It shows what Claude Code is doing, lets you allow or deny its requests, and keeps music, timers and notes one hover away. It’s an Electron app, so you can guess where this is going: in 0.2.0, Pulse used about <strong>530 MB</strong> of memory right after launch on Windows.</p>
       <p>That’s a lot for something whose job is to sit quietly at the top of the screen. Version 0.2.1 brought it down to about <strong>315 MB</strong>. This post is about where the memory went, what I changed, and what I didn’t manage to change.</p>
 
@@ -175,7 +176,7 @@ if (msg !== last) { last = msg; send('cursor', { dx, dy }); }</code></pre>
         <li><strong>Keep the fallback.</strong> Making the new path fast is good. Making sure it can fail without breaking a feature is better.</li>
         <li><strong>Filters on big, animated, transparent elements are expensive.</strong> Small blur radii and glow only when it means something.</li>
       </ul>
-      <p>The helper is in <a href="https://github.com/im-Amrith/Pulse/blob/main/src/native/PulseMedia.cs"><code>src/native/PulseMedia.cs</code></a> and the build script is in <a href="https://github.com/im-Amrith/Pulse/blob/main/scripts/build-helper.js"><code>scripts/build-helper.js</code></a>. If you can make Pulse lighter still, pull requests are very welcome.</p>
+      <p>The helper is in <a href="https://github.com/im-Amrith/Pulse/blob/electron/src/native/PulseMedia.cs"><code>src/native/PulseMedia.cs</code></a> and the build script is in <a href="https://github.com/im-Amrith/Pulse/blob/electron/scripts/build-helper.js"><code>scripts/build-helper.js</code></a>. If you can make Pulse lighter still, pull requests are very welcome.</p>
     </article>
     <aside class="post-end">
       <p>Pulse is free and open source for Windows and macOS. It’s an independent project for Claude Code, not affiliated with or endorsed by Anthropic.</p>

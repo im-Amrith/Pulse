@@ -69,7 +69,7 @@ Pick your own colours in Settings. The island's accent and body colours follow y
 
 Download the latest build from **[pulse-bot.dev](https://pulse-bot.dev)** or the [releases page](https://github.com/im-Amrith/Pulse-releases/releases/latest).
 
-- **Windows:** unzip `Pulse-win-x64.zip` and open `Pulse.exe`. Pulse isn't code-signed yet, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**.
+- **Windows:** unzip `Pulse-win-x64.zip` and open `Pulse.exe`. Pulse isn't code-signed yet, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**. Pulse uses Microsoft Edge WebView2, which comes with Windows 11 and is installed on up-to-date Windows 10. If Pulse doesn't open on an older Windows 10 PC, install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) from Microsoft.
 - **macOS:** open `Pulse-mac-universal.dmg` and drag Pulse to Applications. It isn't notarized yet, so the first time go to **System Settings → Privacy & Security → Open Anyway**.
 
 Then open the island and choose **Connect**. Pulse adds its hooks (and, if you don't already have one, a status line) to `~/.claude/settings.json` and keeps a backup next to it as `settings.json.pulse-backup`. **Disconnect** removes only Pulse's entries. Restart any Claude Code session that was already open.

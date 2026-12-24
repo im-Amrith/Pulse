@@ -9,6 +9,8 @@ cover_image: https://pulse-bot.dev/assets/og.jpg
 
 Pulse 0.2.1 uses about 40% less memory than 0.2.0. Most of the saving came from outside the Electron app: a PowerShell bridge became a 12 KB C# program, built with the compiler that ships with Windows.
 
+> **Update:** Pulse 0.3 isn’t an Electron app any more. It moved to Tauri and Rust and uses about 74 MB on Windows. The full story is in [Moving Pulse from Electron to Tauri](https://pulse-bot.dev/blog/electron-to-tauri/). This post is about 0.2.1, and its code links go to the `electron` branch.
+
 Pulse is a small island that hangs from the top of your screen. It shows what Claude Code is doing, lets you allow or deny its requests, and keeps music, timers and notes one hover away. It’s an Electron app, so you can guess where this is going: in 0.2.0, Pulse used about **530 MB** of memory right after launch on Windows.
 
 That’s a lot for something whose job is to sit quietly at the top of the screen. Version 0.2.1 brought it down to about **315 MB**. This post is about where the memory went, what I changed, and what I didn’t manage to change.
@@ -149,7 +151,7 @@ The helper explains about 70 MB of the 215 MB saved. The rest came with the rend
 - **Keep the fallback.** Making the new path fast is good. Making sure it can fail without breaking a feature is better.
 - **Filters on big, animated, transparent elements are expensive.** Small blur radii and glow only when it means something.
 
-The helper is in [`src/native/PulseMedia.cs`](https://github.com/im-Amrith/Pulse/blob/main/src/native/PulseMedia.cs) and the build script is in [`scripts/build-helper.js`](https://github.com/im-Amrith/Pulse/blob/main/scripts/build-helper.js). If you can make Pulse lighter still, pull requests are very welcome.
+The helper is in [`src/native/PulseMedia.cs`](https://github.com/im-Amrith/Pulse/blob/electron/src/native/PulseMedia.cs) and the build script is in [`scripts/build-helper.js`](https://github.com/im-Amrith/Pulse/blob/electron/scripts/build-helper.js). If you can make Pulse lighter still, pull requests are very welcome.
 
 ---
 

@@ -9,6 +9,8 @@ cover_image: https://pulse-bot.dev/assets/og.jpg
 
 Pulse shows Claude Code’s permission requests in a small island and sends your answer back. Here’s how it works: HTTP hooks, a held-open request, a token, and one trick with the Stop hook.
 
+> **Update:** since Pulse 0.3 the app is written in Rust ([why](https://pulse-bot.dev/blog/electron-to-tauri/)). The HTTP hooks and the held-open permission request work exactly as described here. The status line and the reply hook now run Pulse’s own executable (`--pulse-status`, `--pulse-reply`) instead of Node scripts. Code links in this post go to the Electron version, on the `electron` branch.
+
 When Claude Code wants to run a command, it stops and asks. If you’re in another window, you find out minutes later that nothing happened. Pulse fixes that: the request appears in a small island at the top of your screen, with **Allow** and **Deny**, and your answer goes straight back to Claude Code.
 
 There’s no plugin API or screen scraping involved. It’s Claude Code’s own [hooks](https://code.claude.com/docs/en/hooks), a small HTTP server on `127.0.0.1`, and one trick with the `Stop` hook. This post walks through all of it, including exactly what Pulse writes to your settings.
@@ -146,7 +148,7 @@ Everything above lives in one file, `~/.claude/settings.json`. Before touching i
 
 **Disconnect** removes exactly those entries and nothing else. A hook counts as Pulse’s if its URL starts with Pulse’s hook address or its command runs `pulse-reply.js`. Your own hooks and your own status line stay as they are. There’s a test for that in `test/hub.test.js`, because it’s the promise I most need to keep.
 
-Connect and Disconnect are in [`src/main/claude-config.js`](https://github.com/im-Amrith/Pulse/blob/main/src/main/claude-config.js), about a hundred lines, and the hub is in [`src/main/hub.js`](https://github.com/im-Amrith/Pulse/blob/main/src/main/hub.js). If you find a way to answer a request without the token, please [report it privately](https://github.com/im-Amrith/Pulse/security/advisories/new).
+Connect and Disconnect are in [`src/main/claude-config.js`](https://github.com/im-Amrith/Pulse/blob/electron/src/main/claude-config.js), about a hundred lines, and the hub is in [`src/main/hub.js`](https://github.com/im-Amrith/Pulse/blob/electron/src/main/hub.js). If you find a way to answer a request without the token, please [report it privately](https://github.com/im-Amrith/Pulse/security/advisories/new).
 
 *Pulse is an independent project for Claude Code. It isn’t affiliated with or endorsed by Anthropic.*
 

@@ -19,30 +19,41 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 - [ ] Download both builds from the website on a clean machine (or a fresh user account) and run through the install steps once
 - [ ] Note your baseline numbers (see [Measuring](#measuring)): stars, release downloads, site visits
 
-## The two weeks
+## Where things stand (24 December 2026)
 
-| Day | Date | What | When (IST) | When (US) | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Thu 10 Dec | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once. Keep the evening free: answer every question for the first 3–4 hours. |
-| 1 | Thu 10 Dec | **X thread** (16:9 video) | 21:30 | 11:00 ET / 08:00 PT | Link the HN thread only if someone asks; don't ask anyone to vote. |
-| 1 | Thu 10 Dec | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
-| 2 | Fri 11 Dec | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
-| 2 | Fri 11 Dec | **awesome-claude-code** submission | any time | | Already eligible (the repo is over 14 days old). Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
-| 3 | Sat 12 Dec | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
-| 4 | Sun 13 Dec | Rest. Answer comments, triage new issues. | | | |
-| 5 | Mon 14 Dec | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
-| 5 | Mon 14 Dec | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
-| 6 | Tue 15 Dec | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Title, description and chapters in [shorts.md](shorts.md#youtube-the-169-promo). Skip if it's already up. |
-| 7 | Wed 16 Dec | dev.to / Hashnode: **memory post** | 18:30 | 08:00 ET | |
-| 7 | Wed 16 Dec | **r/SideProject** | 20:30 | 10:00 ET | The story version. |
-| 8 | Thu 17 Dec | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
-| 8 | Thu 17 Dec | Short #2 | 21:30 | 11:00 ET | Hook #1. |
-| 9 | Fri 18 Dec | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | |
-| 10 | Sat 19 Dec | Short #3 | 21:30 | 11:00 ET | Hook #9 (530 → 315 MB) pairs with the memory post. |
-| 11 | Sun 20 Dec | Rest. | | | |
-| 12 | Mon 21 Dec | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. Ready in [devto/claude-code-notifications.md](devto/claude-code-notifications.md). |
-| 13 | Tue 22 Dec | Short #4 | 21:30 | 11:00 ET | Hook #10 (Mac 99% → 51% RAM). |
-| 14 | Wed 23 Dec | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion ("Two weeks of Pulse"). Then plan the next release from the issues. |
+- **Posted:** the X thread (written for the Electron version, ~315 MB).
+- **Not posted yet:** Show HN, Reddit, the Claude Discord, awesome-claude-code, dev.to / Hashnode, the Shorts and YouTube.
+- **0.3.0 (Tauri)** is the version to launch with. The drafts in [posts.md](posts.md) already use its numbers.
+
+The original two-week dates (10–23 December) have passed. Use this order instead, counting from the day 0.3.0 is out.
+
+**When to start:** HN and Reddit are quiet between Christmas and New Year. Day 1 on **Monday 4 January** gives the posts the best chance. If you'd rather start sooner, any weekday works, but expect fewer readers.
+
+## The remaining launch
+
+| Day | What | When (IST) | When (US) | Notes |
+| --- | --- | --- | --- | --- |
+| 0 | **0.3.0 released**, site updated | | | Done once the website PR is merged. Check that https://pulse-bot.dev shows version 0.3.0 and the new blog post. |
+| 0 | **X follow-up** | any time | | Reply to your own thread (or quote it): "Pulse 0.3 is out. Same island, rebuilt on Tauri + Rust: ~315 MB → ~74 MB on Windows, 2 MB download." Link the blog post. Not a new thread. |
+| 1 | **Show HN** | 19:00 | 08:30 ET / 05:30 PT | URL = the repo. Post the first comment at once ([posts.md](posts.md#1-show-hn)). Keep the evening free for the first 3–4 hours of questions. |
+| 1 | Claude Discord showcase | 22:00 | 11:30 ET | One message, then answer replies. |
+| 2 | **r/ClaudeAI** | 19:30 | 09:00 ET / 06:00 PT | Check rules and flair first ([posts.md](posts.md#rclaudeai)). |
+| 2 | **awesome-claude-code** submission | any time | | Eligible now. Fill the form yourself ([posts.md](posts.md#6-awesome-claude-code)). |
+| 3 | Shorts / Reels / TikTok: vertical promo | 21:30 | 11:00 ET | Hook #3 ("Stop babysitting the terminal"). |
+| 4 | **r/ClaudeCode** | 19:30 | 09:00 ET | The technical version. Different text from r/ClaudeAI. |
+| 4 | dev.to / Hashnode: **hooks post** | 18:30 | 08:00 ET | `canonical_url` already points to pulse-bot.dev. |
+| 5 | Rest. Answer comments, triage issues. | | | |
+| 6 | **r/SideProject** | 20:30 | 10:00 ET | The story version, now with the Electron → Tauri move. |
+| 6 | dev.to / Hashnode: **Electron → Tauri post** | 18:30 | 08:00 ET | [devto/electron-to-tauri.md](devto/electron-to-tauri.md). |
+| 7 | **YouTube**: 16:9 promo | 20:30 | 10:00 ET | Skip if it's already up. |
+| 8 | **r/Windows11** | 19:30 | 09:00 ET | The Windows-user version: music, timers, clipboard first. |
+| 8 | Short #12 ("315 MB → 74 MB") | 21:30 | 11:00 ET | Pairs with the Tauri post. |
+| 10 | dev.to / Hashnode: **notifications guide** | 18:30 | 08:00 ET | The how-to that brings in search traffic. |
+| 11 | Short #2 | 21:30 | 11:00 ET | Hook #1. |
+| 12 | dev.to / Hashnode: **Mac RAM post** | 18:30 | 08:00 ET | Optional. |
+| 14 | Recap: numbers, what you learned, what's next | 21:30 | 11:00 ET | A short X post and a GitHub Discussion. Then plan the next release from the issues. |
+
+Dropped from the old plan: the Electron memory post on dev.to and Short #9 (530 → 315 MB). They're about the old Electron app, and the Tauri post and Short #12 tell the newer story. Use them later if you like; they're still accurate about 0.2.1.
 
 **Spacing rules**
 - **One subreddit per day, at most,** with at least a day between them. Never cross-post the same text; each draft is written for its community.
@@ -56,14 +67,14 @@ Two weeks, one channel at a time. Drafts are in [posts.md](posts.md) and [shorts
 
 Write replies in your own words. These are the facts to draw on.
 
-**"Why Electron? 315 MB for this?"**
-> Fair. It's Electron because I wanted one plain-JavaScript codebase, with no build step, for a transparent always-on-top window on both Windows and macOS, built by one person. It was ~530 MB; replacing a PowerShell media bridge with a 12 KB C# helper and drawing less glow got it to ~315 MB ([write-up](https://pulse-bot.dev/blog/electron-memory-530-to-315/)). I'd love a lighter version. If you know how to keep the transparent window and the hooks on both systems with something smaller, I'm open to it.
+**"How much memory does it use? / Is it Electron?"**
+> Not any more. Up to 0.2.2 it was Electron, at about 315 MB on Windows. 0.3 is Tauri: the same HTML/CSS/JS island, with Rust around it, in the web view Windows and macOS already have. It's about 74 MB on Windows (Pulse plus its WebView2 processes, private memory) and 47 MB on a CI Mac. The measurements and their caveats are in the [write-up](https://pulse-bot.dev/blog/electron-to-tauri/). If someone quotes a much bigger number: counting memory shared with the system, Windows reports about 330 MB for the same processes, much of it the WebView2 runtime that Edge and other apps also use. (Before 0.3.0 is released, say it's Electron, ~315 MB, and that the Tauri version is coming.)
 
 **"Why isn't it signed? Is the unsigned binary safe?"**
 > Signing costs money every year (a Windows signing service, and $99/year for Apple's developer program), and Pulse is free, so it's not signed yet; it's planned. Meanwhile: the release builds are made on GitHub Actions from the public source, each release lists its SHA-256, and you can build it yourself in four commands (README → Build it yourself).
 
 **"Linux?"**
-> Not yet, and I haven't tried it on a Linux desktop. Most of it is plain Node/Electron, but media (MPRIS), Wi-Fi status, the click-through transparent window on X11/Wayland, and packaging all need work. There's an issue for it: https://github.com/im-Amrith/Pulse/issues/9. Help welcome.
+> Not yet, and I haven't tried it on a Linux desktop. Since 0.3 (Tauri) it builds and starts on Linux, but nobody has tried it on a real Linux desktop yet. Media (MPRIS), Wi-Fi status, the click-through transparent window on X11/Wayland, and packaging still need work. There's an issue for it: https://github.com/im-Amrith/Pulse/issues/9. Help welcome.
 
 **"Is this official / made by Anthropic?"**
 > No. It's an independent open-source project for Claude Code. It isn't affiliated with or endorsed by Anthropic. It only uses Claude Code's public hooks.
@@ -122,13 +133,13 @@ These come after the launch. Costs are approximate; check current prices before 
 
 ### 1. Code signing
 - **Windows: Azure Trusted Signing**, about **$10/month** (Basic tier). `scripts/release.js` already supports it (`PULSE_SIGN_DLIB` + `PULSE_SIGN_METADATA`), and it could run inside `windows.yml` with secrets. Check that individual developers in your country are eligible; it has had identity-verification limits for individuals.
-- **macOS: Apple Developer Program**, **$99/year**. `mac.yml` already signs and notarizes when the secrets `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` are set.
+- **macOS: Apple Developer Program**, **$99/year**. `mac.yml` signs and notarizes when the secrets `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and `APPLE_TEAM_ID` are set. That path hasn't been tried yet.
 - **Then:** post to **r/macapps** and launch on **Product Hunt** (drafts in [posts.md](posts.md)). Both audiences are much warier of unsigned apps.
 - Total: about **$220/year** for both.
 
 ### 2. Linux build investigation
 - Tracked in [#9](https://github.com/im-Amrith/Pulse/issues/9). Cost: time only. GitHub Actions minutes for public repos are free.
-- First milestone: `npm start` usable on Ubuntu GNOME (X11), then MPRIS media, then an AppImage from electron-builder.
+- First milestone: `npm start` usable on Ubuntu GNOME (X11), then MPRIS media, then an AppImage or .deb from `tauri build`.
 
 ### 3. Sponsors tiers
 - Done: the Sponsors profile is live and `.github/FUNDING.yml` shows the Sponsor button. GitHub takes no fee on personal sponsorships.

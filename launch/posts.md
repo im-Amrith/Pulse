@@ -4,7 +4,8 @@ Ready-to-paste posts. The Show HN comment and the Reddit posts are rewritten in 
 
 **Ground rules for every post**
 - Pulse is independent: say "for Claude Code", never anything that sounds official. No Anthropic logo.
-- Say up front that it's Electron (~315 MB) and that the builds aren't code-signed.
+- Say up front that the builds aren't code-signed. When memory comes up, use the measured numbers: about 74 MB on Windows and 47 MB on a test Mac (0.3, Tauri), down from about 315 MB with Electron (0.2.2).
+- **Post nothing that mentions Tauri or 74 MB until 0.3.0 is published on Pulse-releases.** Until then, the download is still the Electron build.
 - Never ask for upvotes, stars or "support" on HN, Reddit or Product Hunt. A link to the repo is fine; asking people to vote isn't.
 - Only real numbers. No testimonials, no "trusted by", no star counts you haven't got.
 - Images and video: only the promo films, the poster, `website/assets/shots/*.png` and the README GIF. Never `silk.mp4`, `ribbon.mp4` or `doorway.mp4` (third-party footage).
@@ -14,7 +15,7 @@ Ready-to-paste posts. The Show HN comment and the Reddit posts are rewritten in 
 - Repo: https://github.com/im-Amrith/Pulse
 - Website: https://pulse-bot.dev
 - Downloads: https://github.com/im-Amrith/Pulse-releases/releases/latest
-- Blog posts: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/ · https://pulse-bot.dev/blog/electron-memory-530-to-315/ · https://pulse-bot.dev/blog/mac-99-percent-ram/ · https://pulse-bot.dev/blog/claude-code-notifications/
+- Blog posts: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/ · https://pulse-bot.dev/blog/electron-memory-530-to-315/ · https://pulse-bot.dev/blog/mac-99-percent-ram/ · https://pulse-bot.dev/blog/claude-code-notifications/ · https://pulse-bot.dev/blog/electron-to-tauri/
 - Sponsor: https://github.com/sponsors/im-Amrith (fine in the README or your profile; leave it out of HN and Reddit posts)
 
 ---
@@ -42,14 +43,14 @@ Alternatives:
 ```
 Hey HN, I built Pulse because I kept doing the same dumb thing: start Claude Code on a task, switch to another window, and come back 10 minutes later to find it had been sitting on a "can I run this?" prompt the whole time.
 
-So I made a small island that hangs from the top of the screen (Windows and Mac). It shows what Claude is doing right now: reading a file, editing, running a command. When it needs permission, the request pops up right there with Allow / Deny, so I can answer without going back to the terminal. When it's done, the eyes smile. Silly, but I like it.
+So I made a small island that hangs from the top of the screen (Windows and Mac). It shows what Claude is doing right now: reading a file, editing, running a command. When it needs permission, the request pops up right there with Allow / Deny, so I can answer without going back to the terminal. When it's done, the eyes smile. Silly, but I like it. If you run a few Claude Code sessions at once, each one gets its own tab.
 
 How it works: it only uses Claude Code's own hooks. "Connect" adds HTTP hooks to ~/.claude/settings.json pointing at 127.0.0.1. For permission requests, Pulse holds the HTTP response open until you click, then sends back the decision. If you don't answer in 5 minutes, Claude Code just falls back to its normal prompt. Every request needs a per-install token, and Disconnect removes only Pulse's entries. I wrote up the details here: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
 
 Since it was sitting there anyway, it also does music with synced lyrics, timers, notes, reminders and clipboard history.
 
 Being upfront about the rough parts:
-- It's Electron, ~315 MB. It was ~530 MB until I swapped a PowerShell bridge for a tiny C# helper, but yeah, still heavy.
+- It started as an Electron app at ~315 MB, which was too much for something that sits at the top of the screen. I just moved it to Tauri + Rust, and it's about 74 MB on Windows now. Same HTML/CSS/JS for the island, Rust for everything else: https://pulse-bot.dev/blog/electron-to-tauri/
 - Builds aren't code-signed yet, so Windows and macOS will warn you. The release builds are made on GitHub Actions, or you can build it yourself.
 - I'm on Windows, so the Mac side gets less real-world testing (a friend's Mac and CI).
 - No Linux yet.
@@ -95,10 +96,11 @@ So I built Pulse, a small capsule that sits at the top of the screen (Windows an
 - permission requests, AskUserQuestion choices and plans pop up right there with Allow / Deny
 - open it and you get the diff of the current edit, the command output, and your 5-hour usage with a countdown to the reset
 - when Claude finishes, you can reply to it from the island too
+- if you run several sessions at once, each one gets its own tab
 
 It works through Claude Code's own hooks. Connect adds HTTP hooks to ~/.claude/settings.json pointing at 127.0.0.1, with a per-install token, and Disconnect removes only what it added. If you're curious how it works under the hood: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
 
-Honest caveats: it's Electron (~315 MB), the builds aren't code-signed yet so you'll get a SmartScreen / "Open Anyway" warning, and there's no Linux build. It's free, MIT, no account, no analytics. Not an Anthropic thing, just something I built for myself.
+Honest caveats: the builds aren't code-signed yet so you'll get a SmartScreen / "Open Anyway" warning, and there's no Linux build. It's light now, though: about 74 MB of RAM on Windows since I moved it from Electron to Tauri. It's free, MIT, no account, no analytics. Not an Anthropic thing, just something I built for myself.
 
 Code: https://github.com/im-Amrith/Pulse
 Site: https://pulse-bot.dev
@@ -125,13 +127,14 @@ How it's wired:
 - For PermissionRequest, the server simply doesn't respond until you click. Allow sends back {"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow","updatedInput":{...}}}}. The hook timeout is 310 s and Pulse gives up at 300 s with an empty 200, which means "no decision", so you get the normal terminal prompt.
 - If you answer in the terminal instead, the next event from that session releases the held request.
 - AskUserQuestion and ExitPlanMode come through the same path, and the answers go back in updatedInput.
-- For replying after Claude stops, there's a background Stop command hook with asyncRewake that long-polls the app. If you type a reply in the island, the script writes it to stderr and exits 2, and that wakes Claude up with your message.
+- For replying after Claude stops, there's a background Stop command hook with asyncRewake that long-polls the app. If you type a reply in the island, the hook command (the Pulse executable itself, run with --pulse-reply) writes it to stderr and exits 2, and that wakes Claude up with your message.
+- Every event carries session_id, so parallel sessions stay separate: each gets its own tab, and an Allow goes back to the request it belongs to.
 - Connect backs up settings.json first and never touches a status line you already have. Disconnect removes only entries whose URL or command is Pulse's.
 
 Full write-up with code: https://pulse-bot.dev/blog/claude-code-hooks-allow-button/
 Repo: https://github.com/im-Amrith/Pulse
 
-Caveats: Electron (~315 MB), unsigned builds, no Linux yet. Not affiliated with Anthropic.
+The app is Rust (Tauri) now, about 74 MB of RAM. Caveats: unsigned builds, no Linux yet. Not affiliated with Anthropic.
 
 If you've built anything on PermissionRequest hooks, how do you deal with timeouts and with people answering in the terminal instead?
 ```
@@ -155,11 +158,10 @@ Once it was there, I kept adding things: music with synced lyrics, focus timers,
 
 A few things I learned:
 
-- One plain-JavaScript Electron codebase runs on both Windows and Mac, no build step
-- Memory at launch went from ~530 MB to ~315 MB when I replaced a PowerShell bridge with a 12 KB C# helper (write-up: https://pulse-bot.dev/blog/electron-memory-530-to-315/)
+- I started with Electron so I could ship one plain-JavaScript codebase on Windows and Mac. It used ~315 MB, so I moved it to Tauri: same HTML/CSS/JS for the island, Rust around it, and now it's about 74 MB (write-up: https://pulse-bot.dev/blog/electron-to-tauri/)
 - The RAM number on Macs said 99% until I figured out how macOS actually counts memory (https://pulse-bot.dev/blog/mac-99-percent-ram/)
 
-It's free and MIT licensed, no account, no analytics. Rough edges: the builds aren't signed yet (Windows SmartScreen / macOS "Open Anyway"), and Electron is heavy.
+It's free and MIT licensed, no account, no analytics. Rough edges: the builds aren't signed yet (Windows SmartScreen / macOS "Open Anyway"), and there's no Linux build yet.
 
 Site: https://pulse-bot.dev
 Code: https://github.com/im-Amrith/Pulse
@@ -191,7 +193,7 @@ Pulse is a small black capsule that hangs from the top centre of the screen. Hov
 
 Windows stuff people usually ask about:
 
-- It's Electron, about 315 MB at launch. Music and volume go through a 12 KB native helper (WinRT media sessions and Core Audio), which saved ~70 MB compared with my earlier PowerShell version.
+- It's built with Tauri, so it uses the WebView2 that comes with Windows instead of bundling a browser: about 74 MB of RAM with the island folded, and a 2 MB download. Music and volume use the same WinRT media session and Core Audio APIs as the volume flyout, called from inside Pulse.
 - It isn't code-signed yet, so SmartScreen will say "Windows protected your PC". Click More info, then Run anyway. The zip is built on GitHub Actions, and the source is there if you'd rather build it yourself.
 - It's a portable zip, no installer. It adds a Start menu shortcut so you can search for it.
 
@@ -208,6 +210,8 @@ Wait until the Mac build is signed and notarized (see [plan.md](plan.md#later-no
 ---
 
 ## 3. X / Twitter thread
+
+> **Posted** (before 0.3, so it describes the Electron version). Don't repost it. When 0.3.0 is out, reply to it with the follow-up in [plan.md](plan.md#the-remaining-launch). The thread below is kept as a record, with tweet 6 updated for 0.3 in case you reuse it.
 
 Attach `promo/final/pulse-promo-1920x1080.mp4` to tweet 1 (30 s). Post from your account; reply-chain the rest.
 
@@ -256,9 +260,11 @@ Hooks go to 127.0.0.1 with a per-install token. The only network calls are lyric
 
 **6/**
 ```
-Honest bits: it's Electron (~315 MB, down from ~530 MB after a 12 KB native helper replaced PowerShell), and the builds aren't code-signed yet.
+Honest bits: the builds aren't code-signed yet.
 
-MIT licensed, plain JS, no build step. PRs and starter issues welcome.
+It started as Electron (~315 MB). 0.3 moved to Tauri + Rust: same island page, about 74 MB on Windows.
+
+MIT licensed. PRs and starter issues welcome.
 https://github.com/im-Amrith/Pulse
 ```
 
@@ -298,7 +304,8 @@ Since it was sitting there anyway, it also does now playing with synced lyrics, 
 A few things I care about:
 • Privacy: no account, no analytics, no server. Claude Code talks to it over 127.0.0.1 with a per-install token.
 • Open source (MIT), so you can read exactly what "Connect" changes in your settings.
-• Honesty: it's Electron (~315 MB), and it's an independent project, not affiliated with Anthropic.
+• Light: about 74 MB of RAM on Windows. It's built with Tauri, not Electron.
+• Honesty: it's an independent project, not affiliated with Anthropic.
 
 I'd love to hear what you'd add, and what feels off.
 ```
@@ -323,7 +330,7 @@ Hi all! I made a small open-source desktop app for Claude Code called Pulse (Win
 
 It's a little island at the top of the screen that shows what Claude Code is doing right now, and lets you Allow/Deny permission requests, answer AskUserQuestion choices and approve plans without switching back to the terminal. It works through Claude Code's HTTP hooks to 127.0.0.1 with a per-install token.
 
-Free, MIT, no account or analytics. Electron, and unsigned for now. It's an independent project, not an official one.
+Free, MIT, no account or analytics. About 74 MB of RAM (Tauri), and unsigned for now. It's an independent project, not an official one.
 
 Site + 30 s video: https://pulse-bot.dev
 Code: https://github.com/im-Amrith/Pulse

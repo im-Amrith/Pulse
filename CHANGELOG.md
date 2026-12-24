@@ -6,8 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
 - **Parallel sessions.** When several Claude Code chats or terminals run at once, the Claude page shows a tab for each one, with a dot for its state, and the folded pill shows how many are live. Sessions in the same folder are numbered in the order they started ("aurora-web 1", "aurora-web 2"). Home sums them up, and each permission card names its session. The page stays on the session you picked until you switch, and only a session that needs you takes over.
+
+- A Settings toggle to hide CPU and memory use in the panel header. It is on by default.
+- Windows release zips are built on GitHub Actions (`.github/workflows/windows.yml`) when a `v*` tag is pushed, like the Mac build. Releases are still checked and published by hand.
 
 ### Changed
 - **Pulse is now a Rust app built with [Tauri](https://tauri.app) instead of Electron.** It uses the web view that's already on your system (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium. On Windows it uses about 74 MB with the island folded, down from about 280–315 MB. The Windows download is about 2 MB. The island page and its features are the same. Your settings, history and Claude Code connection carry over; on first start Pulse quietly points the hooks at its new executable.
@@ -15,15 +20,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The status line and the reply hook now run Pulse's own executable (`--pulse-status`, `--pulse-reply`) instead of Node scripts.
 
 ### Not carried over yet
+- Running timers, the stopwatch and a focus session in progress start fresh after updating from 0.2.x. The page kept them in Electron's browser storage. Notes, reminders, settings and history do carry over.
 - Clicking a notification no longer opens the island (Tauri's notifications can't report clicks yet). The update notification now says to open Settings instead.
 - The demo recording mode (`npm run film`) was part of the Electron app and is gone for now.
 
 ### Fixed
+- macOS: a request to the hook server with a wrong token sometimes got a dropped connection instead of a clear refusal.
 - Plan note and reminder checkboxes now support Tab, Space and Enter, announce their item, and keep keyboard focus after toggling.
-
-### Added
-- A Settings toggle to hide CPU and memory use in the panel header. It is on by default.
-- Windows release zips are built on GitHub Actions (`.github/workflows/windows.yml`) when a `v*` tag is pushed, like the Mac build. Releases are still checked and published by hand.
 
 ## [0.2.2] - 2026-11-04
 
@@ -65,7 +68,8 @@ First public release, for Windows 10 and 11 (64-bit).
 - Six colour themes plus custom colours.
 - An update check against the public releases repo.
 
-[Unreleased]: https://github.com/im-Amrith/Pulse/compare/42dfe64...HEAD
+[Unreleased]: https://github.com/im-Amrith/Pulse/compare/1834e8b...HEAD
+[0.3.0]: https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.3.0
 [0.2.2]: https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.2
 [0.2.1]: https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.1
 [0.2.0]: https://github.com/im-Amrith/Pulse-releases/releases/tag/v0.2.0
